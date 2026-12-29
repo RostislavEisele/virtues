@@ -1,8 +1,8 @@
 // Virtues: keeps a copy of the app on the device so it opens without a connection, and writes the reminders.
 importScripts('core.js');
 
-const CACHE = 'virtues-v3';
-const SHELL = ['./', 'index.html', 'core.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'virtues-v4';
+const SHELL = ['./', 'index.html', 'core.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'sky-dawn.jpg', 'sky-lit.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -6,7 +6,7 @@
 <title>Virtues</title>
 <meta name="claude:search" content="Virtues: счётчик дней, прожитых в выбранных добродетелях. Человек выбирает добродетели (умеренность, мужество, терпение и другие) и раз в день отмечает, что день прожит достойно; пропущенный день обнуляет серию. Рассветное небо с лучами, календарь попыток, история серий, собрание цитат греческих, христианских и немецких философов с источниками. Данные хранятся только в браузере устройства. Трекер привычек, стрик, стоики, virtue tracker.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#120E28">
+<meta name="theme-color" content="#060F24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Virtues">
@@ -14,15 +14,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preload" as="image" href="sky-dawn.jpg">
+<link rel="preload" as="image" href="sky-lit.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: a dawn seen from a quiet room. One painted sky (zenith indigo to champagne horizon, a small hard sun, long soft rays, haze over two ridges) that dissolves into ivory paper. Everything below is ink, hairlines and one metal: antique gold, used for what has been earned. Cormorant Garamond for names, numerals and quotations; Golos Text, small and tracked, for the instrument labels. */
-:root{--bg:#F6EFE6;--surface:#FFFCF8;--ink:#231B35;--muted:#7D7289;--line:rgba(35,27,53,.11);--gold:#8E6220;--gold-hi:#EFD39A;--gold-lo:#BE8D3C;--slip:#A23655;--slip-soft:#F6E1E6;--scrim:rgba(18,14,30,.46);
---shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 44px -22px rgba(60,32,70,.26),0 2px 8px rgba(60,32,70,.05);
+/* Plan: one real sky: the sun breaking from behind a cloud bank over misty hills, deep navy overhead, a band of fire on the horizon. It is a rendered photograph-like image in two states (before the sun, and the sun through the clouds) that cross-fade as the day's virtues are marked. Below it everything is navy ink on cool ivory, hairlines and one metal: antique gold, used for what has been earned. Cormorant Garamond for names, numerals and quotations; Golos Text, small and tracked, for the instrument labels. */
+:root{--bg:#F4F1EA;--bg0:rgba(244,241,234,0);--surface:#FFFDF9;--ink:#14213D;--muted:#66738C;--line:rgba(20,33,61,.11);--gold:#8E6220;--gold-hi:#EFD39A;--gold-lo:#BE8D3C;--slip:#A8433A;--slip-soft:#F6E4DF;--scrim:rgba(6,14,32,.5);
+--shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 44px -22px rgba(20,44,90,.30),0 2px 8px rgba(20,44,90,.06);
 --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--body:"Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#130F1E;--surface:#1D172C;--ink:#F2E9DF;--muted:#A79DB6;--line:rgba(242,233,223,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF8FA8;--slip-soft:#3C1F33;--scrim:rgba(4,3,9,.62);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#130F1E;--surface:#1D172C;--ink:#F2E9DF;--muted:#A79DB6;--line:rgba(242,233,223,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF8FA8;--slip-soft:#3C1F33;--scrim:rgba(4,3,9,.62);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}
-html{background:#120E28;overscroll-behavior-y:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0A1426;--bg0:rgba(10,20,38,0);--surface:#111E36;--ink:#F1ECE2;--muted:#9AA7BE;--line:rgba(241,236,226,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF9A8A;--slip-soft:#3A2224;--scrim:rgba(2,6,16,.64);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0A1426;--bg0:rgba(10,20,38,0);--surface:#111E36;--ink:#F1ECE2;--muted:#9AA7BE;--line:rgba(241,236,226,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF9A8A;--slip-soft:#3A2224;--scrim:rgba(2,6,16,.64);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}
+html{background:#060F24;overscroll-behavior-y:none}
 html{height:100%}
 body{min-height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -37,56 +39,43 @@ button,input,textarea{font-family:inherit;color:inherit}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#BE8D3C"/><stop offset=".55" stop-color="#EFD39A"/><stop offset="1" stop-color="#D9AE62"/></linearGradient>
   <radialGradient id="gOrb"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFE9B4"/><stop offset="1" stop-color="#F1C36C"/></radialGradient>
-  <linearGradient id="gFar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9A5F8E" stop-opacity=".78"/><stop offset="1" stop-color="#6E4686" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="gMid" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4A2E63" stop-opacity=".92"/><stop offset="1" stop-color="#3A2553" stop-opacity=".7"/></linearGradient>
 </defs></svg>
 
 <div class="app">
 
 <style>
 .app{box-sizing:border-box;max-width:480px;min-height:100%;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.sky{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF3E2;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
- background:linear-gradient(180deg,#120E28 0%,#261A4E 20%,#55306F 40%,#9C4A7B 56%,#DB6C6B 69%,#F6A06A 80%,#FFD396 90%,#FFE8C4 100%)}
+.sky{position:relative;isolation:isolate;overflow:hidden;overflow:clip;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF6E8;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
+ background:linear-gradient(180deg,#040C1E 0%,#0B2456 46%,#356CAE 78%,#9DBBDA 100%)}
 body:not([data-view="today"]) .sky{min-height:calc(206px + env(safe-area-inset-top))}
-body:not([data-view="today"]) .solar{bottom:52px}
-body:not([data-view="today"]) .bloom{opacity:.75}
-.stars{position:absolute;inset:0 0 52% 0;opacity:calc(.95 - var(--rise)*.85);transition:opacity 1.6s;
- background:radial-gradient(1.2px 1.2px at 9% 22%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 23% 58%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 37% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 52% 40%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 66% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 78% 52%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 90% 28%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 96% 66%,#fff 50%,transparent 52%)}
-.solar{position:absolute;left:50%;bottom:92px;width:0;height:0;transform:translateY(calc((1 - var(--rise))*44px - 30px));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.bloom{position:absolute;left:-270px;top:-270px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.82) 0,rgba(255,214,150,.42) 14%,rgba(255,160,116,.18) 34%,rgba(255,150,120,0) 62%)}
-.rays{position:absolute;left:-470px;top:-470px;width:940px;height:940px;border-radius:50%;will-change:transform;opacity:calc(.16 + var(--rise)*.74);transition:opacity 1.6s;animation:spin 280s linear infinite;
- -webkit-mask-image:radial-gradient(circle,#000 3%,rgba(0,0,0,.62) 16%,rgba(0,0,0,.24) 38%,transparent 64%);mask-image:radial-gradient(circle,#000 3%,rgba(0,0,0,.62) 16%,rgba(0,0,0,.24) 38%,transparent 64%);
- background:conic-gradient(from 12deg,rgba(255,238,200,0) 0deg,rgba(255,238,200,.4) 4deg,rgba(255,238,200,0) 9deg,rgba(255,238,200,0) 31deg,rgba(255,238,200,.28) 34deg,rgba(255,238,200,0) 38deg,rgba(255,238,200,0) 67deg,rgba(255,238,200,.45) 71deg,rgba(255,238,200,0) 77deg,rgba(255,238,200,0) 118deg,rgba(255,238,200,.3) 121deg,rgba(255,238,200,0) 126deg,rgba(255,238,200,0) 360deg)}
-.rays.r2{opacity:calc(.08 + var(--rise)*.46);animation-duration:380s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.disc{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0,#FFF7DC 40%,#FFE4A0 72%,#FFC96A 100%);box-shadow:0 0 20px 7px rgba(255,238,196,.92),0 0 74px 30px rgba(255,202,124,.5)}
-.cloud{position:absolute;border-radius:50%;background:linear-gradient(180deg,rgba(92,58,118,.6),rgba(255,178,132,.9));filter:blur(6px);animation:drift 80s ease-in-out infinite alternate}
-.c1{left:-8%;bottom:166px;width:50%;height:10px;opacity:.75}.c2{right:-10%;bottom:138px;width:58%;height:9px;opacity:.8;animation-duration:110s}.c3{left:24%;bottom:196px;width:34%;height:7px;opacity:.45;animation-duration:95s}
-@keyframes drift{to{transform:translateX(14px)}}
-.ridge{position:absolute;left:0;bottom:44px;width:100%;height:92px}
-.mist{position:absolute;left:0;right:0;bottom:0;height:124px;background:linear-gradient(180deg,rgba(255,232,196,0) 0,var(--bg) 86%)}
-.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the picture is as wide as the screen and stands on the bottom edge; on the inner screens it sinks until only the light is left */
+.scene{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1170/1521;opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+.sky-on .scene{opacity:1}
+body:not([data-view="today"]) .scene{transform:translateY(27.5%)}
+.drift{position:absolute;inset:0;transform-origin:50% 71%;animation:drift 70s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.045)}}
+.scene i{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.scene .dawn{background-image:url(sky-dawn.jpg)}
+.scene .lit,.scene .glow{background-image:url(sky-lit.jpg)}
+.lit{opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
+.glow{mix-blend-mode:screen;opacity:0;animation:breathe 8s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:calc(.05 + var(--rise)*.15)}}
+.mist{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,var(--bg0) 0,var(--bg) 88%)}
 .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .icon-btn{appearance:none;width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
-.date{margin:0;opacity:.82}
+.date{margin:0;opacity:.9;text-shadow:0 1px 10px rgba(3,10,28,.7)}
 .masthead{position:relative;margin-top:8px;text-align:center}
-.masthead h1{margin:0;font:500 50px/1 var(--display);letter-spacing:.015em;text-wrap:balance;text-shadow:0 1px 22px rgba(18,14,40,.5)}
+.masthead h1{margin:0;font:500 50px/1 var(--display);letter-spacing:.015em;text-wrap:balance;text-shadow:0 1px 24px rgba(3,10,28,.6),0 0 3px rgba(3,10,28,.3)}
 body:not([data-view="today"]) .masthead h1{font-size:40px}
-.tally{margin:10px 0 0;opacity:.86}
+.tally{margin:10px 0 0;opacity:.92;text-shadow:0 1px 10px rgba(3,10,28,.75),0 0 2px rgba(3,10,28,.5)}
 .tally:empty{display:none}
 </style>
 <header class="sky" id="sky" style="--rise:.3">
-  <div class="stars"></div>
-  <div class="solar"><div class="bloom"></div><div class="rays r1" id="r1"></div><div class="rays r2" id="r2"></div><div class="disc"></div></div>
-  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-  <svg class="ridge" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="url(#gFar)" d="M0 62L26 50 54 58 88 36 118 52 150 42 184 55 222 30 254 48 292 38 326 54 360 44 400 52V100H0Z"/>
-    <path fill="url(#gMid)" d="M0 82L38 68 74 78 116 58 154 74 196 64 238 80 280 60 320 76 358 66 400 76V100H0Z"/>
-  </svg>
-  <div class="mist"></div><div class="grain"></div>
+  <div class="scene" aria-hidden="true"><div class="drift"><i class="dawn"></i><i class="lit"></i><i class="glow"></i></div></div>
+  <div class="mist"></div>
   <div class="bar">
     <button class="icon-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <p class="date caps" id="today"></p>
+    <p class="date caps" id="date"></p>
   </div>
   <div class="masthead"><h1 id="title">Virtues</h1><p class="tally caps" id="summary"></p></div>
 </header>
@@ -128,7 +117,7 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .day.pop .mark{animation:pop .5s cubic-bezier(.2,.9,.3,1.5)}
 @keyframes pop{from{transform:scale(.2)}to{transform:none}}
 .act{margin-top:20px;display:flex;flex-direction:column}
-.primary{appearance:none;position:relative;overflow:hidden;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:28px;background:linear-gradient(135deg,#F4DFAE 0%,#DDB468 46%,#BC8B3B 100%);color:#231B35;font-weight:600;font-size:16px;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(120,80,20,.25),0 14px 26px -14px rgba(176,128,48,.85);transition:transform .14s}
+.primary{appearance:none;position:relative;overflow:hidden;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:28px;background:linear-gradient(135deg,#F4DFAE 0%,#DDB468 46%,#BC8B3B 100%);color:#14213D;font-weight:600;font-size:16px;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(120,80,20,.25),0 14px 26px -14px rgba(176,128,48,.85);transition:transform .14s}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .primary:active{transform:scale(.985)}
@@ -179,7 +168,7 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .cd i{position:absolute;inset:3px calc(50% - 17px);border-radius:50%}
 .cd span{position:relative}
 .cd.is-clean i{background:linear-gradient(140deg,var(--gold-hi),var(--gold-lo))}
-.cd.is-clean span{color:#231B35}
+.cd.is-clean span{color:#14213D}
 .cd.is-slip i{border:1px solid var(--slip)}
 .cd.is-slip span{color:var(--slip)}
 .cd.is-missed i{border:1px dashed var(--line)}
@@ -550,7 +539,7 @@ function render(justMarked) {
   let done = 0, pending = 0;
   for (const id of ids) { const s = stats(state.habits[id].days, day); if (s.st === 'c') done++; else if (!s.st) pending++; }
   $('sky').style.setProperty('--rise', real ? (done / real).toFixed(3) : '.3');
-  $('today').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+  $('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
   $('summary').textContent = view !== 'today' || !real ? '' : pending ? (real - pending) + ' из ' + real : done === real ? 'День собран' : 'До завтра';
   if (view === 'today') renderToday(justMarked);
   else if (view === 'calendar') renderCalendar();
@@ -640,7 +629,7 @@ function route() {
   const v = location.hash.slice(1);
   view = TITLES[v] ? v : 'today';
   closeLayers(); closePanels(); render();
-  scrollTo(0, 0);
+  scrollTo(0, 0); $('sky').scrollTop = 0;
 }
 addEventListener('hashchange', route);
 for (const a of document.querySelectorAll('[data-nav]')) a.addEventListener('click', () => { if (location.hash.slice(1) === a.dataset.nav || (!location.hash && a.dataset.nav === 'today')) closeLayers(); });
@@ -677,17 +666,8 @@ $('restore-yes').addEventListener('click', () => {
   commit(); say('Восстановлено.');
 });
 
-// Sun rays: narrow wedges of uneven width and strength, two layers turning slowly against each other.
-function rays(node, seed, tint) {
-  let s = seed, a = 0; const stops = [], rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  for (;;) {
-    const gap = 2 + rnd() * 12, w = 0.8 + rnd() * 4.4, a0 = a + gap, a2 = a0 + w; if (a2 >= 358) break;
-    stops.push('rgba(' + tint + ',0) ' + a0.toFixed(1) + 'deg', 'rgba(' + tint + ',' + (0.1 + rnd() * 0.42).toFixed(2) + ') ' + (a0 + w / 2).toFixed(1) + 'deg', 'rgba(' + tint + ',0) ' + a2.toFixed(1) + 'deg');
-    a = a2;
-  }
-  node.style.background = 'conic-gradient(from ' + Math.floor(rnd() * 360) + 'deg,rgba(' + tint + ',0) 0deg,' + stops.join(',') + ',rgba(' + tint + ',0) 360deg)';
-}
-rays($('r1'), 7, '255,240,206'); rays($('r2'), 23, '255,208,172');
+// The sky is a picture: show it once it has arrived, so it never pops in half-loaded.
+{ const im = new Image(); const on = () => document.body.classList.add('sky-on'); im.onload = on; im.onerror = on; im.src = 'sky-lit.jpg'; if (im.complete) on(); }
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(tick, 20000);
