@@ -1,0 +1,53 @@
+# Virtues: twice a day this sends an empty signal to the phone.
+# The phone itself writes the reminder from the counters it keeps; nothing about the virtues is stored or sent here.
+name: Reminders
+on:
+  schedule:
+    # 9:00 and 18:00 in Barcelona. This clock is UTC, so the winter and the summer hour are both listed, a few minutes early;
+    # the script sends only when it really is that hour in Barcelona.
+    - cron: '56 6,7,15,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reminders
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the signal
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
+          npm install --no-audit --no-fund --silent web-push@3.6.7
+          cat > send.cjs <<'JS'
+          const webpush = require('web-push');
+          const raw = (process.env.PUSH_CONFIG || '').trim();
+          if (!raw) { console.log('The PUSH_CONFIG secret is not set yet: nothing to send.'); process.exit(0); }
+          const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+          const [h, m] = hm.split(':').map(Number), t = h * 60 + m;
+          const due = (t >= 530 && t < 590) || (t >= 1070 && t < 1130);
+          if (!due && process.env.MANUAL !== 'true') { console.log('It is ' + hm + ' in Barcelona: not the hour, skipped.'); process.exit(0); }
+          let cfg = null;
+          try { cfg = JSON.parse(Buffer.from(raw.replace(/^VIRTUESPUSH1\./, ''), 'base64').toString('utf8')); } catch (e) {}
+          if (!cfg || !cfg.pub || !cfg.priv || !cfg.sub || !cfg.sub.endpoint) { console.error('PUSH_CONFIG is not a Virtues connection key.'); process.exit(1); }
+          try { webpush.setVapidDetails('https://rostislaveisele.github.io/virtues/', cfg.pub, cfg.priv); } catch (e) { console.error('The keys in PUSH_CONFIG are damaged: copy the connection key again.'); process.exit(1); }
+          webpush.sendNotification(cfg.sub, null, { TTL: 10800, urgency: 'high' })
+            .then(r => console.log('Signal sent at ' + hm + ' Barcelona time (' + r.statusCode + ').'))
+            .catch(e => { console.error('The push service refused the signal (' + (e && e.statusCode) + '). If the app was reinstalled, copy a new connection key.'); process.exit(1); });
+          JS
+          node send.cjs
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub pauses schedules in a repository with no activity for 60 days: after 40 quiet days, leave a small mark.
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits?per_page=1" --jq '.[0].commit.committer.date')
+          if [ $(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 )) -ge 40 ]; then
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/keepalive" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/.github/keepalive" -f message='Keep the reminders running' -f content="$(date -u +%F | base64)" ${sha:+-f sha="$sha"} > /dev/null
+          fi
