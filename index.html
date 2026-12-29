@@ -48,18 +48,12 @@ button,input,textarea{font-family:inherit;color:inherit}
 .sky{position:relative;isolation:isolate;overflow:hidden;overflow:clip;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF6E8;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
  background:linear-gradient(180deg,#040C1E 0%,#0B2456 46%,#356CAE 78%,#9DBBDA 100%)}
 body:not([data-view="today"]) .sky{min-height:calc(206px + env(safe-area-inset-top))}
-/* the picture is as wide as the screen and stands on the bottom edge; on the inner screens it sinks until only the light is left */
-.scene{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1170/1521;opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+/* the picture is as wide as the screen and is pinned to the top edge: the header may grow or shrink over it, the menu may open and close, the picture itself never moves */
+.scene{position:absolute;left:0;right:0;top:calc(356px + env(safe-area-inset-top) - min(100vw,480px)*1.3);aspect-ratio:1170/1521;opacity:0;transition:opacity 1.2s}
 .sky-on .scene{opacity:1}
-body:not([data-view="today"]) .scene{transform:translateY(27.5%)}
-.drift{position:absolute;inset:0;transform-origin:50% 71%;animation:drift 70s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.045)}}
 .scene i{position:absolute;inset:0;background:center/100% 100% no-repeat}
 .scene .dawn{background-image:url(sky-dawn.jpg)}
-.scene .lit,.scene .glow{background-image:url(sky-lit.jpg)}
-.lit{opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
-.glow{mix-blend-mode:screen;opacity:0;animation:breathe 8s ease-in-out infinite alternate}
-@keyframes breathe{to{opacity:calc(.05 + var(--rise)*.15)}}
+.scene .lit{background-image:url(sky-lit.jpg);opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
 .mist{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,var(--bg0) 0,var(--bg) 88%)}
 .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .icon-btn{appearance:none;width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
@@ -71,7 +65,7 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .tally:empty{display:none}
 </style>
 <header class="sky" id="sky" style="--rise:.3">
-  <div class="scene" aria-hidden="true"><div class="drift"><i class="dawn"></i><i class="lit"></i><i class="glow"></i></div></div>
+  <div class="scene" aria-hidden="true"><i class="dawn"></i><i class="lit"></i></div>
   <div class="mist"></div>
   <div class="bar">
     <button class="icon-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -87,7 +81,8 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .eyebrow{margin:0;color:var(--gold);min-height:1.4em}
 .vname{margin:4px 0 0;font:500 31px/1.05 var(--display);overflow-wrap:anywhere}
-.more{appearance:none;flex:none;width:40px;height:40px;margin:-8px -10px 0 0;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.head-btns{flex:none;display:flex;margin:-8px -10px 0 0}
+.more{appearance:none;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
 .more[aria-expanded="true"]{color:var(--ink);background:var(--bg)}
 .dial{position:relative;width:100%;max-width:310px;margin:6px auto 0}
 .dial svg{display:block;width:100%;height:auto;overflow:visible}
@@ -104,7 +99,8 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .num.up{animation:numUp .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes numUp{from{transform:translateY(20px);opacity:.1}to{transform:none;opacity:1}}
 .unit{margin:-2px 0 0;text-align:center;color:var(--muted)}
-.unit b{font-weight:600;color:var(--gold)}
+.unit b,.goal b{font-weight:600;color:var(--gold)}
+.goal{margin:6px 0 0;text-align:center;color:var(--muted)}
 .week{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
 .day{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
 .day.is-today .wd{color:var(--ink);font-weight:600}
@@ -195,6 +191,18 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .thought blockquote{margin:0;font:italic 400 20px/1.32 var(--display)}
 .thought figcaption{margin-top:9px;color:var(--muted)}
 .thought figcaption b{font-weight:600;color:var(--gold)}
+.st-head{text-align:center}
+.st-head p{margin:0}
+.st-head .caps{color:var(--muted)}
+.st-num{font:400 92px/1 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.01em;color:var(--ink)}
+.st-num.word{padding:14px 0 10px;font-size:46px}
+.st-text{margin:20px 0 0;font:400 21px/1.36 var(--display);text-wrap:pretty}
+.st-why{margin-top:12px}
+.st-step{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.st-step p{margin:0;font-size:15px;line-height:1.5}
+.st-step .caps{margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.st-quote{margin-top:18px}
+.st-acts{margin-top:22px;display:flex;flex-direction:column;gap:10px}
 .stack{display:flex;flex-direction:column;gap:10px}
 .stack p{margin:0;font-size:14px;color:var(--muted)}
 .stack .big{font:500 26px/1.1 var(--display);color:var(--ink)}
@@ -209,6 +217,10 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
     <div class="cal-grid" id="cal-grid"></div>
     <p class="cal-sum caps" id="cal-sum"></p>
   </div>
+</section>
+<section class="view" id="v-stand" hidden>
+  <div class="tabs" id="st-tabs"></div>
+  <div class="pcard" id="st-body"></div>
 </section>
 <section class="view" id="v-history" hidden>
   <div class="tabs" id="his-tabs"></div>
@@ -259,11 +271,16 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .chip:disabled{opacity:.35;cursor:default}
 .own{display:flex;gap:8px}
 .own .field{flex:1}
+.about-head p{margin:0;color:var(--gold)}
+.about-head h2{margin-top:4px}
+.about-text{margin:0;font:400 21px/1.36 var(--display);text-wrap:pretty}
+.about-src{margin:0;color:var(--muted);line-height:1.8}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="drawer" id="drawer" hidden aria-label="Меню">
   <p class="drawer-brand">Virtues</p>
   <a href="#today" data-nav="today">Сегодня</a>
+  <a href="#stand" data-nav="stand">Устоять</a>
   <a href="#calendar" data-nav="calendar">Календарь</a>
   <a href="#history" data-nav="history">История</a>
   <a href="#thoughts" data-nav="thoughts">Мысли</a>
@@ -279,21 +296,27 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
     <button class="plain solid" type="submit">Добавить</button>
   </form>
 </div>
+<div class="sheet" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-name">
+  <div class="about-head"><p class="caps" id="about-latin"></p><h2 id="about-name"></h2></div>
+  <p class="about-text" id="about-text"></p>
+  <p class="about-src caps" id="about-src"></p>
+</div>
 
 <script src="core.js"></script>
 <script>
 (() => {
 'use strict';
-const { iso, parts, shift, plural, days3, stats, dayState, weekOf, runsOf, totals, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState } = self.V;
+const { iso, parts, shift, plural, days3, stats, dayState, weekOf, runsOf, totals, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState, ABOUT, WHY, STEPS, standLead } = self.V;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const btn = (cls, text, act) => { const b = el('button', cls, text); b.type = 'button'; if (act) b.dataset.act = act; return b; };
 const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const STATE_WORD = { clean: 'день прожит достойно', slip: 'оступился', pending: 'ещё не отмечено', missed: 'не отмечено', before: 'ещё не начато', future: '' };
-const TITLES = { today: 'Virtues', calendar: 'Календарь', history: 'История', thoughts: 'Мысли', reminders: 'Напоминания', backup: 'Резервная копия' };
+const TITLES = { today: 'Virtues', stand: 'Устоять', calendar: 'Календарь', history: 'История', thoughts: 'Мысли', reminders: 'Напоминания', backup: 'Резервная копия' };
 const ICON = {
   check: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   cross: '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 9.2v4.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1" fill="currentColor"/></svg>',
   dots: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="4" cy="10" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/></svg>'
 };
 
@@ -333,6 +356,15 @@ function quoteFigure(q, cls) {
   return fig;
 }
 
+// How far the next milestone is: "Веха 25 · осталось 13 дней"; on the day it is reached, the next one is named.
+const leftWord = n => plural(n, 'остался', 'осталось', 'осталось') + ' ' + n + ' ' + days3(n);
+function goalLine(cur) {
+  const m = milestone(cur), p = el('p', 'goal caps');
+  if (m.hit) p.append(el('b', null, 'Веха ' + m.next), ' · следующая ' + milestone(cur + 1).next);
+  else p.append('Веха ' + m.next + ' · ', el('b', null, leftWord(m.left)));
+  return p;
+}
+
 // The dial: an arc from the last milestone to the next, one tick per day, and a small sun that has travelled this far.
 function dialSVG(m, p) {
   const n = Math.max(1, Math.min(m.next - m.prev, 30)), done = Math.round(p * n);
@@ -352,10 +384,11 @@ function fillCard(card, id, h, today, fromCur) {
   card.className = 'card';
   card.textContent = '';
 
-  const head = el('header', 'card-head'), names = el('div'), more = btn('more', null, 'menu');
+  const head = el('header', 'card-head'), names = el('div'), tools = el('div', 'head-btns'), info = btn('more', null, 'info'), more = btn('more', null, 'menu');
   names.append(el('p', 'eyebrow caps', cat ? cat[2] : 'Virtus'), el('h2', 'vname', h.name));
+  info.innerHTML = ICON.info; info.setAttribute('aria-label', 'О добродетели: ' + h.name);
   more.innerHTML = ICON.dots; more.setAttribute('aria-label', 'Действия: ' + h.name); more.setAttribute('aria-expanded', 'false');
-  head.append(names, more);
+  tools.append(info, more); head.append(names, tools);
 
   const dial = el('div', 'dial'), pFrom = anim ? Math.min(1, Math.max(0, (fromCur - m.prev) / (m.next - m.prev))) : m.p;
   dial.innerHTML = dialSVG(m, pFrom);
@@ -367,8 +400,7 @@ function fillCard(card, id, h, today, fromCur) {
   }));
 
   const unit = el('p', 'unit caps'); unit.append(el('span', 'sr', s.cur + ' '), days3(s.cur) + ' подряд');
-  if (m.hit) unit.append(' · ', el('b', null, 'веха'));
-  else if (s.best > s.cur) unit.append(' · рекорд ' + s.best);
+  if (s.best > s.cur) unit.append(' · рекорд ' + s.best);
 
   const week = el('ol', 'week');
   for (const w of weekOf(h.days, h.created, today)) {
@@ -390,10 +422,11 @@ function fillCard(card, id, h, today, fromCur) {
     act.append(btn('primary', 'День прожит достойно', 'clean'));
     if (s.cur) { const t = el('p', 'left'); t.append('до полуночи ', left()); act.append(t); }
   }
-  card.append(head, dial, unit, week, act);
+  card.append(head, dial, unit, goalLine(s.cur), week, act);
 
   const panel = el('div', 'panel'); panel.hidden = true;
   const main = el('div', 'pane'); main.dataset.pane = 'main';
+  main.append(btn('row', 'Трудная минута', 'stand'));
   if (s.st !== 's') main.append(btn('row danger', 'Оступился сегодня', 'slip'));
   main.append(btn('row', 'Переименовать', 'rename'), btn('row', 'Удалить', 'delete'));
   const form = el('form', 'pane'); form.dataset.pane = 'rename'; form.hidden = true; form.autocomplete = 'off';
@@ -481,6 +514,29 @@ function renderThoughts() {
   for (const id of list) box.append(quoteFigure(QMAP[id], 'thought'));
 }
 
+// Устоять: for the minute when giving in is close. How long the person has held, why the virtue is worth keeping, one step to take, one thought.
+let standN = 0;
+function renderStand() {
+  virtueTabs($('st-tabs'));
+  const box = $('st-body'), h = state.habits[sel];
+  box.textContent = '';
+  if (!h) { box.append(el('p', 'empty', 'Сначала выберите добродетель')); return; }
+  const s = stats(h.days, day), cur = s.cur, theme = themeOf(h);
+  let seed = 0; for (const ch of sel + day) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const head = el('div', 'st-head');
+  if (cur) head.append(el('p', 'caps', 'Вы держитесь'), el('p', 'st-num', String(cur)), el('p', 'caps', days3(cur) + (s.best > cur ? ' · рекорд ' + s.best : '')));
+  else head.append(el('p', 'st-num word', 'Первый день'), el('p', 'caps', s.best ? 'рекорд ' + s.best : 'начинается сейчас'));
+  head.append(goalLine(cur));
+  const step = STEPS[(seed + standN) % STEPS.length], stepBox = el('div', 'st-step');
+  stepBox.append(el('p', null, step[0]), el('p', 'caps', step[1]));
+  const all = QUOTES.filter(q => /[al]/.test(q[1])), mine = all.filter(q => theme !== 'G' && q[2].includes(theme)), list = mine.length >= 6 ? mine : all;
+  const acts = el('div', 'st-acts'), hold = btn('primary', 'Держусь'), again = btn('plain', 'Другая мысль');
+  hold.addEventListener('click', () => { location.hash = '#today'; });
+  again.addEventListener('click', () => { standN++; render(); });
+  acts.append(hold, again);
+  box.append(head, el('p', 'st-text', standLead(cur)), el('p', 'st-text st-why', WHY[h.key] || WHY['']), stepBox, quoteFigure(list[(seed + standN * 7) % list.length], 'quote st-quote'), acts);
+}
+
 // Reminders: the phone subscribes to push; a twice-daily signal wakes the service worker, which writes the text from the data kept here.
 const secure = location.protocol === 'https:' || location.hostname === 'localhost';
 const pushable = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && secure && window.top === window;
@@ -542,6 +598,7 @@ function render(justMarked) {
   $('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
   $('summary').textContent = view !== 'today' || !real ? '' : pending ? (real - pending) + ' из ' + real : done === real ? 'День собран' : 'До завтра';
   if (view === 'today') renderToday(justMarked);
+  else if (view === 'stand') renderStand();
   else if (view === 'calendar') renderCalendar();
   else if (view === 'history') renderHistory();
   else if (view === 'thoughts') renderThoughts();
@@ -578,7 +635,7 @@ function addVirtue(name, key) {
 function closePanels() {
   openId = null;
   for (const p of document.querySelectorAll('.panel')) p.hidden = true;
-  for (const b of document.querySelectorAll('.more')) b.setAttribute('aria-expanded', 'false');
+  for (const b of document.querySelectorAll('.more[data-act="menu"]')) b.setAttribute('aria-expanded', 'false');
 }
 const showPane = (panel, which) => { for (const p of panel.children) p.hidden = p.dataset.pane !== which; };
 
@@ -590,6 +647,8 @@ $('list').addEventListener('click', e => {
     const open = panel.hidden; closePanels();
     if (open) { panel.hidden = false; showPane(panel, 'main'); openId = id; b.setAttribute('aria-expanded', 'true'); } else render();
   }
+  else if (act === 'info') openAbout(id);
+  else if (act === 'stand') { closePanels(); sel = id; standN = 0; location.hash = '#stand'; }
   else if (act === 'clean') mark(id, 'c');
   else if (act === 'clear') mark(id, 'x');
   else if (act === 'slip') { closePanels(); mark(id, 's'); }
@@ -607,9 +666,18 @@ $('list').addEventListener('submit', e => {
   commit();
 });
 
+// What the virtue means: a sheet opened by the "i" on its card.
+function openAbout(id) {
+  const h = state.habits[id]; if (!h) return;
+  const cat = CMAP[h.key], a = ABOUT[h.key] || ABOUT[''];
+  $('about-latin').textContent = cat ? cat[2] : 'Virtus'; $('about-name').textContent = h.name;
+  $('about-text').textContent = a[0]; $('about-src').textContent = a[1];
+  $('about').hidden = false; $('scrim').hidden = false; $('about').scrollTop = 0;
+}
+
 // Drawer, sheet and the views behind the menu.
 function closeLayers() {
-  $('drawer').hidden = true; $('sheet').hidden = true; $('scrim').hidden = true;
+  $('drawer').hidden = true; $('sheet').hidden = true; $('about').hidden = true; $('scrim').hidden = true;
   $('menu-btn').setAttribute('aria-expanded', 'false');
 }
 $('menu-btn').addEventListener('click', () => { $('drawer').hidden = false; $('scrim').hidden = false; $('menu-btn').setAttribute('aria-expanded', 'true'); });
