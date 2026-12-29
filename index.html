@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Virtues</title>
-<meta name="claude:search" content="Virtues: счётчик дней без вредных привычек в цветах рассвета. Человек добавляет привычки, от которых отказывается, и раз в день отмечает, что день прошёл чисто; пропущенный день обнуляет серию, как стрик в Duolingo. После каждой отметки появляется цитата античного или средневекового философа с указанием источника, а солнце в шапке поднимается выше. Данные хранятся только в браузере устройства. Трекер привычек, стрик, стоики, habit tracker, quit streak counter.">
+<meta name="claude:search" content="Virtues: счётчик дней, прожитых в выбранных добродетелях. Человек выбирает добродетели (умеренность, мужество, терпение и другие) и раз в день отмечает, что день прожит достойно; пропущенный день обнуляет серию. Рассветное небо с лучами, календарь попыток, история серий, собрание цитат греческих, христианских и немецких философов с источниками. Данные хранятся только в браузере устройства. Трекер привычек, стрик, стоики, virtue tracker.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2B2350">
+<meta name="theme-color" content="#120E28">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Virtues">
@@ -14,392 +14,360 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: a sunrise. The header is a dawn sky whose sun climbs as today's marks are made; each counter is a sun travelling an arc toward the next milestone. Night-indigo ink on warm dawn paper, coral-to-gold for everything earned. Forum (Roman inscription) for numerals and quotations, Golos Text for the interface. */
-:root{--bg:#FFF5EC;--surface:#FFFFFF;--ink:#2B2147;--muted:#75667F;--line:#F3DCCD;--sun:#F4845F;--gold:#FFC56B;--sun-soft:#FFE7D8;--gold-soft:#FFF0CF;--calm:#F1E8F6;--warn:#87460F;--slip:#A93259;--slip-soft:#FBE2E9;--on-sun:#2B2147;
---sky1:#2B2350;--sky2:#6B3A78;--sky3:#C8527A;--sky4:#F4845F;--sky5:#FFC56B;--shadow:0 8px 26px rgba(244,132,95,.12);
---display:"Forum",Georgia,"Times New Roman",serif;--body:"Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171332;--surface:#221C45;--ink:#FBEFE6;--muted:#B5A8C6;--line:#3B3263;--sun:#FF9566;--gold:#FFD27F;--sun-soft:#4A2F4C;--gold-soft:#463A45;--calm:#2E2656;--warn:#FFD08A;--slip:#FF94AD;--slip-soft:#4A2443;--sky1:#0E0B24;--sky2:#2A1F55;--sky3:#6B2F6B;--sky4:#C4526A;--sky5:#F08A5A;--shadow:none}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#171332;--surface:#221C45;--ink:#FBEFE6;--muted:#B5A8C6;--line:#3B3263;--sun:#FF9566;--gold:#FFD27F;--sun-soft:#4A2F4C;--gold-soft:#463A45;--calm:#2E2656;--warn:#FFD08A;--slip:#FF94AD;--slip-soft:#4A2443;--sky1:#0E0B24;--sky2:#2A1F55;--sky3:#6B2F6B;--sky4:#C4526A;--sky5:#F08A5A;--shadow:none}
-html{background:var(--sky1);overscroll-behavior-y:none}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+/* Plan: a dawn seen from a quiet room. One painted sky (zenith indigo to champagne horizon, a small hard sun, long soft rays, haze over two ridges) that dissolves into ivory paper. Everything below is ink, hairlines and one metal: antique gold, used for what has been earned. Cormorant Garamond for names, numerals and quotations; Golos Text, small and tracked, for the instrument labels. */
+:root{--bg:#F6EFE6;--surface:#FFFCF8;--ink:#231B35;--muted:#7D7289;--line:rgba(35,27,53,.11);--gold:#8E6220;--gold-hi:#EFD39A;--gold-lo:#BE8D3C;--slip:#A23655;--slip-soft:#F6E1E6;--scrim:rgba(18,14,30,.46);
+--shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 44px -22px rgba(60,32,70,.26),0 2px 8px rgba(60,32,70,.05);
+--display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--body:"Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#130F1E;--surface:#1D172C;--ink:#F2E9DF;--muted:#A79DB6;--line:rgba(242,233,223,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF8FA8;--slip-soft:#3C1F33;--scrim:rgba(4,3,9,.62);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#130F1E;--surface:#1D172C;--ink:#F2E9DF;--muted:#A79DB6;--line:rgba(242,233,223,.11);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF8FA8;--slip-soft:#3C1F33;--scrim:rgba(4,3,9,.62);--shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px -22px rgba(0,0,0,.7)}
+html{background:#120E28;overscroll-behavior-y:none}
+html{height:100%}
+body{min-height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-button,input,textarea{font-family:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button,input,textarea{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.caps{font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.2em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-view="today">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="sunGrad" x1="0" x2="1"><stop offset="0" stop-color="#F4845F"/><stop offset="1" stop-color="#FFC56B"/></linearGradient>
-  <radialGradient id="sunCore"><stop offset="0" stop-color="#FFF8DC"/><stop offset="1" stop-color="#FFB85C"/></radialGradient>
+  <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#BE8D3C"/><stop offset=".55" stop-color="#EFD39A"/><stop offset="1" stop-color="#D9AE62"/></linearGradient>
+  <radialGradient id="gOrb"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFE9B4"/><stop offset="1" stop-color="#F1C36C"/></radialGradient>
+  <linearGradient id="gFar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9A5F8E" stop-opacity=".78"/><stop offset="1" stop-color="#6E4686" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="gMid" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4A2E63" stop-opacity=".92"/><stop offset="1" stop-color="#3A2553" stop-opacity=".7"/></linearGradient>
 </defs></svg>
-<main class="app">
+
+<div class="app">
 
 <style>
-.app{box-sizing:border-box;max-width:460px;min-height:100%;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
-.sky{position:relative;overflow:hidden;margin:0 -16px -14px;padding:calc(24px + env(safe-area-inset-top)) 22px 0;min-height:calc(272px + env(safe-area-inset-top));box-sizing:border-box;color:#FFF6EA;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 30%,var(--sky3) 57%,var(--sky4) 79%,var(--sky5) 100%)}
-.veil{position:absolute;inset:0;background:#191434;opacity:calc((1 - var(--rise))*.5);transition:opacity 1.4s ease}
-.sun{position:absolute;left:50%;bottom:26px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFFBE6 0,#FFE08A 46%,#FFB85C 100%);box-shadow:0 0 0 14px rgba(255,214,130,.16),0 0 0 34px rgba(255,214,130,.08),0 0 70px 24px rgba(255,196,110,.5);transform:translateY(calc((1 - var(--rise))*78px));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.hill{position:absolute;left:-25%;right:-25%;bottom:-74px;height:120px;border-radius:50%;background:var(--bg)}
-.sky-text{position:relative;display:flex;flex-direction:column;gap:6px}
-.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand h1{margin:0;font:400 52px/1 var(--display);letter-spacing:.02em}
-.date{margin:0;font-size:14px;opacity:.86}
-.summary{margin:0;max-width:30ch;font-size:15px;opacity:.94}
-.summary b,[data-left]{font-weight:600;white-space:nowrap}
-.note [data-left]{font-weight:inherit}
+.app{box-sizing:border-box;max-width:480px;min-height:100%;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.sky{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF3E2;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
+ background:linear-gradient(180deg,#120E28 0%,#261A4E 20%,#55306F 40%,#9C4A7B 56%,#DB6C6B 69%,#F6A06A 80%,#FFD396 90%,#FFE8C4 100%)}
+body:not([data-view="today"]) .sky{min-height:calc(206px + env(safe-area-inset-top))}
+body:not([data-view="today"]) .solar{bottom:52px}
+body:not([data-view="today"]) .bloom{opacity:.75}
+.stars{position:absolute;inset:0 0 52% 0;opacity:calc(.95 - var(--rise)*.85);transition:opacity 1.6s;
+ background:radial-gradient(1.2px 1.2px at 9% 22%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 23% 58%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 37% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 52% 40%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 66% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 78% 52%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 90% 28%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 96% 66%,#fff 50%,transparent 52%)}
+.solar{position:absolute;left:50%;bottom:92px;width:0;height:0;transform:translateY(calc((1 - var(--rise))*44px - 30px));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.bloom{position:absolute;left:-270px;top:-270px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.82) 0,rgba(255,214,150,.42) 14%,rgba(255,160,116,.18) 34%,rgba(255,150,120,0) 62%)}
+.rays{position:absolute;left:-470px;top:-470px;width:940px;height:940px;border-radius:50%;will-change:transform;opacity:calc(.16 + var(--rise)*.74);transition:opacity 1.6s;animation:spin 280s linear infinite;
+ -webkit-mask-image:radial-gradient(circle,#000 3%,rgba(0,0,0,.62) 16%,rgba(0,0,0,.24) 38%,transparent 64%);mask-image:radial-gradient(circle,#000 3%,rgba(0,0,0,.62) 16%,rgba(0,0,0,.24) 38%,transparent 64%);
+ background:conic-gradient(from 12deg,rgba(255,238,200,0) 0deg,rgba(255,238,200,.4) 4deg,rgba(255,238,200,0) 9deg,rgba(255,238,200,0) 31deg,rgba(255,238,200,.28) 34deg,rgba(255,238,200,0) 38deg,rgba(255,238,200,0) 67deg,rgba(255,238,200,.45) 71deg,rgba(255,238,200,0) 77deg,rgba(255,238,200,0) 118deg,rgba(255,238,200,.3) 121deg,rgba(255,238,200,0) 126deg,rgba(255,238,200,0) 360deg)}
+.rays.r2{opacity:calc(.08 + var(--rise)*.46);animation-duration:380s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0,#FFF7DC 40%,#FFE4A0 72%,#FFC96A 100%);box-shadow:0 0 20px 7px rgba(255,238,196,.92),0 0 74px 30px rgba(255,202,124,.5)}
+.cloud{position:absolute;border-radius:50%;background:linear-gradient(180deg,rgba(92,58,118,.6),rgba(255,178,132,.9));filter:blur(6px);animation:drift 80s ease-in-out infinite alternate}
+.c1{left:-8%;bottom:166px;width:50%;height:10px;opacity:.75}.c2{right:-10%;bottom:138px;width:58%;height:9px;opacity:.8;animation-duration:110s}.c3{left:24%;bottom:196px;width:34%;height:7px;opacity:.45;animation-duration:95s}
+@keyframes drift{to{transform:translateX(14px)}}
+.ridge{position:absolute;left:0;bottom:44px;width:100%;height:92px}
+.mist{position:absolute;left:0;right:0;bottom:0;height:124px;background:linear-gradient(180deg,rgba(255,232,196,0) 0,var(--bg) 86%)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.icon-btn{appearance:none;width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.date{margin:0;opacity:.82}
+.masthead{position:relative;margin-top:8px;text-align:center}
+.masthead h1{margin:0;font:500 50px/1 var(--display);letter-spacing:.015em;text-wrap:balance;text-shadow:0 1px 22px rgba(18,14,40,.5)}
+body:not([data-view="today"]) .masthead h1{font-size:40px}
+.tally{margin:10px 0 0;opacity:.86}
+.tally:empty{display:none}
 </style>
-<header class="sky" id="sky" style="--rise:.35">
-  <div class="veil"></div><div class="sun"></div><div class="hill"></div>
-  <div class="sky-text">
-    <div class="brand"><h1>Virtues</h1><p class="date" id="today"></p></div>
-    <p class="summary" id="summary">Добавьте привычку, от которой отказываетесь. Каждая отметка поднимает солнце выше.</p>
+<header class="sky" id="sky" style="--rise:.3">
+  <div class="stars"></div>
+  <div class="solar"><div class="bloom"></div><div class="rays r1" id="r1"></div><div class="rays r2" id="r2"></div><div class="disc"></div></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <svg class="ridge" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="url(#gFar)" d="M0 62L26 50 54 58 88 36 118 52 150 42 184 55 222 30 254 48 292 38 326 54 360 44 400 52V100H0Z"/>
+    <path fill="url(#gMid)" d="M0 82L38 68 74 78 116 58 154 74 196 64 238 80 280 60 320 76 358 66 400 76V100H0Z"/>
+  </svg>
+  <div class="mist"></div><div class="grain"></div>
+  <div class="bar">
+    <button class="icon-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <p class="date caps" id="today"></p>
   </div>
+  <div class="masthead"><h1 id="title">Virtues</h1><p class="tally caps" id="summary"></p></div>
 </header>
 
 <style>
-.list{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-.card.example{background:transparent;border-style:dashed;box-shadow:none}
+.view{display:flex;flex-direction:column;gap:16px;margin-top:-34px;position:relative}
+.card,.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+.card{padding:22px 20px 20px;display:flex;flex-direction:column}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.name{margin:0;font:600 19px/1.25 var(--body);overflow-wrap:anywhere;text-wrap:balance}
-.chip{flex:none;font-weight:600;font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
-.more{flex:none;width:40px;height:40px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
-.more:hover,.more[aria-expanded="true"]{background:var(--bg);color:var(--ink)}
-.dial{position:relative;width:100%;max-width:290px;margin:0 auto}
+.eyebrow{margin:0;color:var(--gold);min-height:1.4em}
+.vname{margin:4px 0 0;font:500 31px/1.05 var(--display);overflow-wrap:anywhere}
+.more{appearance:none;flex:none;width:40px;height:40px;margin:-8px -10px 0 0;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.more[aria-expanded="true"]{color:var(--ink);background:var(--bg)}
+.dial{position:relative;width:100%;max-width:310px;margin:6px auto 0}
 .dial svg{display:block;width:100%;height:auto;overflow:visible}
-.track{fill:none;stroke:var(--line);stroke-width:2.5;stroke-dasharray:1 8;stroke-linecap:round}
-.prog{fill:none;stroke:url(#sunGrad);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray 1s cubic-bezier(.3,.7,.2,1)}
-.orb{transform-origin:150px 140px;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
-.halo{fill:var(--gold);opacity:.32}
-.core{fill:url(#sunCore);stroke:var(--sun);stroke-width:1}
-.end{font:500 12px var(--body);fill:var(--muted);text-anchor:middle}
-.num{position:absolute;left:0;right:0;bottom:15%;text-align:center;font:400 70px/1 var(--display);font-variant-numeric:lining-nums}
-.num.up{animation:numUp .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes numUp{from{transform:translateY(18px);opacity:.15}to{transform:none;opacity:1}}
-.unit,.mile{margin:0;text-align:center}
-.unit{margin-top:-6px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.mile{font-size:13px;color:var(--muted)}
-.mile b{font-weight:600;color:var(--ink)}
-.week{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.track{fill:none;stroke:var(--line);stroke-width:1}
+.prog{fill:none;stroke:url(#gGold);stroke-width:2.5;stroke-linecap:round;transition:stroke-dasharray 1.1s cubic-bezier(.3,.7,.2,1)}
+.tick{stroke:var(--muted);stroke-opacity:.34;stroke-width:1;stroke-linecap:round}
+.tick.on{stroke:var(--gold-lo);stroke-opacity:1}
+.orb{transform-origin:160px 172px;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.halo{fill:#F3C873;opacity:.26}
+.halo2{fill:#F3C873;opacity:.16}
+.core{fill:url(#gOrb);stroke:#C89642;stroke-width:.75}
+.end{font:500 11px var(--body);fill:var(--muted);text-anchor:middle;letter-spacing:.06em}
+.num{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:400 92px/1 var(--display);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.num.up{animation:numUp .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes numUp{from{transform:translateY(20px);opacity:.1}to{transform:none;opacity:1}}
+.unit{margin:-2px 0 0;text-align:center;color:var(--muted)}
+.unit b{font-weight:600;color:var(--gold)}
+.week{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.day{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
 .day.is-today .wd{color:var(--ink);font-weight:600}
-.mark{box-sizing:border-box;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
-.is-clean .mark{background:linear-gradient(180deg,var(--gold),var(--sun));color:var(--on-sun)}
-.is-slip .mark{background:var(--slip-soft);color:var(--slip)}
-.is-missed .mark{border:1.5px solid var(--line)}
-.is-before .mark::before{content:"";width:8px;height:1.5px;background:var(--line)}
-.is-pending .mark{border:1.5px dashed var(--ink)}
-.day.pop .mark{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes pop{from{transform:scale(.4)}to{transform:none}}
-.act{display:flex;flex-direction:column;gap:8px}
-.primary{appearance:none;width:100%;min-height:54px;padding:0 18px;border:0;border-radius:16px;background:linear-gradient(95deg,#FF8A4C,#FFC25E);color:var(--on-sun);font-weight:600;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(255,138,76,.28);transition:transform .12s}
+.mark{box-sizing:border-box;width:12px;height:12px;border-radius:50%;display:grid;place-items:center}
+.is-clean .mark{background:linear-gradient(140deg,var(--gold-hi),var(--gold-lo));box-shadow:0 0 0 3px rgba(239,211,154,.22)}
+.is-slip .mark{color:var(--slip)}
+.is-missed .mark{border:1px solid var(--muted);opacity:.5}
+.is-before .mark::before{content:"";width:5px;height:1px;background:var(--muted);opacity:.5}
+.is-pending .mark{border:1px dashed var(--gold)}
+.day.pop .mark{animation:pop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes pop{from{transform:scale(.2)}to{transform:none}}
+.act{margin-top:20px;display:flex;flex-direction:column}
+.primary{appearance:none;position:relative;overflow:hidden;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:28px;background:linear-gradient(135deg,#F4DFAE 0%,#DDB468 46%,#BC8B3B 100%);color:#231B35;font-weight:600;font-size:16px;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(120,80,20,.25),0 14px 26px -14px rgba(176,128,48,.85);transition:transform .14s}
+.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .primary:active{transform:scale(.985)}
-.state{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 4px 0 14px;border-radius:14px;font-weight:600;font-size:16px}
-.state span{display:flex;align-items:center;gap:8px}
-.state.clean{background:var(--gold-soft)}
-.state.clean svg{color:var(--sun)}
-.state.slip{background:var(--slip-soft);color:var(--slip)}
-.undo{appearance:none;min-height:44px;padding:0 10px;border:0;background:transparent;color:inherit;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.note{margin:0;font-size:14px;color:var(--muted)}
-.note.warn{padding:8px 12px;border-radius:10px;background:var(--gold-soft);color:var(--warn);font-weight:500}
-.quote{margin:0;padding:14px 16px;border-radius:16px;background:linear-gradient(165deg,var(--sun-soft),var(--gold-soft))}
-.quote.calm{background:var(--calm)}
-.quote.rise{animation:rise .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.left{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.done{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:var(--gold)}
+.done span{display:flex;align-items:center;gap:8px}
+.done.slip{color:var(--slip)}
+.undo{appearance:none;min-height:44px;padding:0 4px 0 12px;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
+.quote{margin:6px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.quote.rise{animation:rise 1s .4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-.quote blockquote{margin:0;font:400 20px/1.36 var(--display);text-wrap:pretty}
-.quote figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
-.quote figcaption b{font-weight:600;color:var(--ink)}
-.panel{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.quote blockquote{margin:0;font:italic 400 22px/1.32 var(--display);text-wrap:pretty}
+.quote figcaption{margin-top:12px;color:var(--muted)}
+.quote figcaption b{font-weight:600;color:var(--gold)}
+.panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .pane{display:flex;flex-direction:column;gap:8px}
-.pane p,.pane label{margin:0;font-size:15px}
-.row{appearance:none;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-weight:500;font-size:16px;line-height:1.25;text-align:left;cursor:pointer}
-.row small{font-weight:400;font-size:13px;color:var(--muted)}
-.row.danger{color:var(--slip);border-color:currentColor}
-.field{box-sizing:border-box;width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px}
+.row{appearance:none;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:transparent;font-weight:500;font-size:15px;text-align:left;cursor:pointer}
+.row.danger{color:var(--slip)}
+.field{box-sizing:border-box;width:100%;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
 .pair{display:flex;gap:8px}
 .pair>*{flex:1}
-.plain,.danger-fill{appearance:none;min-height:48px;padding:0 14px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer}
-.plain{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.plain,.danger-fill{appearance:none;min-height:48px;padding:0 16px;border-radius:24px;font-weight:600;font-size:15px;cursor:pointer}
+.plain{border:1px solid var(--line);background:transparent}
 .plain.solid{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .danger-fill{border:0;background:var(--slip);color:var(--bg)}
+.add-btn{appearance:none;align-self:center;display:flex;align-items:center;gap:10px;min-height:52px;margin-top:4px;padding:0 24px;border:1px solid var(--line);border-radius:26px;background:transparent;font:500 24px/1 var(--display);cursor:pointer}
+.add-btn svg{color:var(--gold)}
 </style>
-<section class="list" id="list" aria-label="Счётчики">
-  <article class="card example" data-id="__example">
-    <div class="card-head"><h2 class="name">Сладкое после ужина</h2><span class="chip">Пример</span></div>
-    <div class="dial">
-      <svg viewBox="0 0 300 172" aria-hidden="true"><path class="track" d="M30 140A120 120 0 0 1 270 140"/><path class="prog" d="M30 140A120 120 0 0 1 270 140" pathLength="100" stroke-dasharray="71.4 100"/><text class="end" x="30" y="169">7</text><text class="end" x="270" y="169">14</text></svg>
-      <div class="num">12</div>
-    </div>
-    <p class="unit"><span class="sr">12 </span>дней подряд</p>
-    <p class="mile">До вехи в 14 дней: ещё 2</p>
-    <figure class="quote">
-      <blockquote>«Считай дни, когда ты не гневался… А если пройдёт тридцать дней, принеси жертву богу.»</blockquote>
-      <figcaption><b>Эпиктет</b> · Беседы, II, 18, 12–13</figcaption>
-    </figure>
-  </article>
+<main id="main">
+<section class="view" id="v-today">
+  <div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
+  <button class="add-btn" id="add-btn" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Добродетель</button>
 </section>
 
 <style>
-.add,.fold{display:flex;flex-direction:column;gap:10px;padding:16px;border:1.5px dashed var(--line);border-radius:22px}
-.add label,.fold summary{font:400 25px/1.1 var(--display)}
-.add .hint,.fold p{margin:0;font-size:13px;color:var(--muted)}
-.fold{display:block;border-style:solid;border-width:1px}
-.fold summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.fold summary::-webkit-details-marker{display:none}
-.fold summary small{font:400 13px var(--body);color:var(--muted)}
-.fold[open] summary{margin-bottom:12px}
-.fold-body{display:flex;flex-direction:column;gap:10px}
-.fold-body label{font-size:14px;font-weight:500}
-.area{min-height:84px;padding:10px 14px;font-size:14px;line-height:1.4;resize:vertical;word-break:break-all}
-.thought{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.pcard{padding:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;background:var(--surface);font:500 20px/1 var(--display);cursor:pointer}
+.tab[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.cal-head{display:flex;align-items:center;justify-content:space-between}
+.cal-head h2{margin:0;font:500 26px/1 var(--display);text-transform:capitalize}
+.nav{appearance:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font:400 30px/1 var(--display);cursor:pointer}
+.nav:disabled{opacity:.25}
+.cal-grid{margin-top:10px;display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;text-align:center}
+.cal-grid .wdh{color:var(--muted);padding-bottom:4px}
+.cd{position:relative;display:grid;place-items:center;height:40px;font:500 19px/1 var(--display);font-variant-numeric:lining-nums}
+.cd i{position:absolute;inset:3px calc(50% - 17px);border-radius:50%}
+.cd span{position:relative}
+.cd.is-clean i{background:linear-gradient(140deg,var(--gold-hi),var(--gold-lo))}
+.cd.is-clean span{color:#231B35}
+.cd.is-slip i{border:1px solid var(--slip)}
+.cd.is-slip span{color:var(--slip)}
+.cd.is-missed i{border:1px dashed var(--line)}
+.cd.is-missed span,.cd.is-before span,.cd.is-future span{color:var(--muted);opacity:.7}
+.cd.is-pending i{border:1px solid var(--ink)}
+.cal-sum{margin:14px 0 0;text-align:center;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{padding:14px 4px 12px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:center;box-shadow:var(--shadow)}
+.tile b{display:block;font:400 34px/1 var(--display);font-variant-numeric:lining-nums}
+.tile span{display:block;margin-top:6px;color:var(--muted);font-size:9.5px;letter-spacing:.14em}
+.runs{list-style:none;margin:0;padding:0}
+.runs li{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.runs li:first-child{border-top:0;padding-top:0}
+.runs li:last-child{padding-bottom:0}
+.rl{font:400 34px/1 var(--display);font-variant-numeric:lining-nums}
+.rd{font-size:14px;color:var(--muted)}
+.re{color:var(--muted)}
+.re.now{color:var(--gold)}
+.re.slip{color:var(--slip)}
+.empty{margin:0;text-align:center;font:italic 400 20px/1.3 var(--display);color:var(--muted)}
+.thought{margin:0;padding:16px 0;border-top:1px solid var(--line)}
 .thought:first-child{border-top:0;padding-top:0}
-.thought blockquote{margin:0;font:400 18px/1.36 var(--display)}
-.thought figcaption{margin-top:5px;font-size:13px;color:var(--muted)}
-.msg{font-weight:500;color:var(--ink)!important}
+.thought:last-child{padding-bottom:0}
+.thought blockquote{margin:0;font:italic 400 20px/1.32 var(--display)}
+.thought figcaption{margin-top:9px;color:var(--muted)}
+.thought figcaption b{font-weight:600;color:var(--gold)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.stack p{margin:0;font-size:14px;color:var(--muted)}
+.stack .big{font:500 26px/1.1 var(--display);color:var(--ink)}
+.area{min-height:88px;padding:12px 16px;font-size:13px;line-height:1.4;resize:vertical;word-break:break-all}
+.msg{color:var(--ink)!important;font-weight:500}
 .msg:empty{display:none}
-.alert{margin:0;padding:10px 14px;border-radius:12px;background:var(--slip-soft);color:var(--slip);font-size:14px;font-weight:500}
-.foot{margin:0;padding:0 2px;font-size:13px;color:var(--muted)}
 </style>
-<form class="add" id="add" autocomplete="off">
-  <label for="new-habit">Новая привычка</label>
-  <input class="field" id="new-habit" name="habit" type="text" maxlength="60" placeholder="От чего отказываюсь" enterkeyhint="done">
-  <button class="plain solid" type="submit">Запустить счётчик</button>
-  <p class="hint">Счёт начнётся с первой отметки. Отмечать можно только текущий день.</p>
-</form>
-
-<details class="fold" id="thoughts">
-  <summary>Собрание мыслей <small id="thoughts-count"></small></summary>
-  <div class="fold-body" id="thoughts-list"><p>Каждая отметка открывает одну мысль. Здесь они собираются.</p></div>
-</details>
-
-<details class="fold" id="backup">
-  <summary>Резервная копия</summary>
-  <div class="fold-body">
-    <p>Счётчики хранятся только на этом устройстве и никуда не отправляются. Код содержит их целиком: сохраните его в заметках, чтобы вернуть счётчики после смены телефона или очистки браузера.</p>
-    <button class="plain" type="button" id="copy-code">Скопировать код</button>
+<section class="view" id="v-calendar" hidden>
+  <div class="tabs" id="cal-tabs"></div>
+  <div class="pcard">
+    <div class="cal-head"><button class="nav" id="cal-prev" type="button" aria-label="Предыдущий месяц">‹</button><h2 id="cal-title"></h2><button class="nav" id="cal-next" type="button" aria-label="Следующий месяц">›</button></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <p class="cal-sum caps" id="cal-sum"></p>
+  </div>
+</section>
+<section class="view" id="v-history" hidden>
+  <div class="tabs" id="his-tabs"></div>
+  <div class="tiles" id="his-tiles"></div>
+  <div class="pcard"><ol class="runs" id="his-runs"></ol></div>
+</section>
+<section class="view" id="v-thoughts" hidden>
+  <div class="tabs" id="th-tabs"></div>
+  <div class="pcard" id="th-list"></div>
+</section>
+<section class="view" id="v-reminders" hidden>
+  <div class="pcard stack" id="rem"></div>
+</section>
+<section class="view" id="v-backup" hidden>
+  <div class="pcard stack">
+    <button class="plain solid" type="button" id="copy-code">Скопировать код</button>
     <textarea class="field area" id="code-out" readonly hidden aria-label="Код резервной копии"></textarea>
-    <label for="code-in">Восстановить из кода</label>
-    <textarea class="field area" id="code-in" placeholder="Вставьте сохранённый код" autocomplete="off" spellcheck="false"></textarea>
+    <textarea class="field area" id="code-in" placeholder="Код для восстановления" aria-label="Код для восстановления" autocomplete="off" spellcheck="false"></textarea>
     <button class="plain" type="button" id="restore">Восстановить</button>
-    <div class="fold-body" id="restore-confirm" hidden>
+    <div class="stack" id="restore-confirm" hidden>
       <p id="restore-text"></p>
       <div class="pair"><button class="danger-fill" type="button" id="restore-yes">Заменить</button><button class="plain" type="button" id="restore-no">Отмена</button></div>
     </div>
     <p class="msg" id="backup-msg" role="status"></p>
   </div>
-</details>
-
-<p class="alert" id="storage-alert" hidden>Браузер не даёт сохранять данные: счётчики пропадут, когда вы закроете страницу. Скопируйте код в разделе «Резервная копия».</p>
-<p class="foot">Пропущенный день обнуляет серию, рекорд остаётся. Цитаты переведены для этого приложения, источник указан под каждой.</p>
-
+</section>
 </main>
+</div>
 
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;z-index:30;left:0;top:0;bottom:0;box-sizing:border-box;width:min(84vw,330px);padding:calc(26px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:30px 0 60px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px;animation:slide .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{transform:translateX(-100%)}}
+.drawer-brand{margin:0 0 22px;padding-bottom:20px;border-bottom:1px solid var(--line);font:500 34px/1 var(--display)}
+.drawer a{display:flex;align-items:center;gap:14px;min-height:54px;color:inherit;text-decoration:none;font:500 27px/1 var(--display)}
+.drawer a::before{content:"";width:6px;height:6px;border-radius:50%;background:transparent}
+.drawer a[aria-current="page"]::before{background:linear-gradient(140deg,var(--gold-hi),var(--gold-lo))}
+.drawer a.minor{font:500 15px/1 var(--body);color:var(--muted)}
+.drawer .gap{flex:1}
+.sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;margin:0 auto;box-sizing:border-box;max-width:480px;max-height:86%;overflow:auto;padding:26px 20px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--surface);box-shadow:0 -30px 60px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:16px;animation:lift .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lift{from{transform:translateY(100%)}}
+.sheet h2{margin:0;font:500 30px/1 var(--display)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{appearance:none;min-height:58px;padding:8px 14px;border:1px solid var(--line);border-radius:16px;background:transparent;text-align:left;cursor:pointer}
+.chip b{display:block;font:500 21px/1.1 var(--display)}
+.chip span{display:block;margin-top:3px;color:var(--gold);font-size:9.5px}
+.chip:disabled{opacity:.35;cursor:default}
+.own{display:flex;gap:8px}
+.own .field{flex:1}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" hidden aria-label="Меню">
+  <p class="drawer-brand">Virtues</p>
+  <a href="#today" data-nav="today">Сегодня</a>
+  <a href="#calendar" data-nav="calendar">Календарь</a>
+  <a href="#history" data-nav="history">История</a>
+  <a href="#thoughts" data-nav="thoughts">Мысли</a>
+  <span class="gap"></span>
+  <a class="minor" href="#reminders" data-nav="reminders">Напоминания</a>
+  <a class="minor" href="#backup" data-nav="backup">Резервная копия</a>
+</nav>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <h2 id="sheet-title">Добродетель</h2>
+  <div class="chips" id="catalog"></div>
+  <form class="own" id="add" autocomplete="off">
+    <input class="field" id="new-virtue" name="virtue" type="text" maxlength="40" placeholder="Своя" aria-label="Своя добродетель" enterkeyhint="done">
+    <button class="plain solid" type="submit">Добавить</button>
+  </form>
+</div>
+
+<script src="core.js"></script>
 <script>
 (() => {
 'use strict';
-/*PURE*/
-const pad = n => String(n).padStart(2, '0');
-const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parts = s => s.split('-').map(Number);
-const shift = (s, n) => { const [y, m, d] = parts(s); const t = new Date(Date.UTC(y, m - 1, d + n)); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); };
-const weekday = s => { const [y, m, d] = parts(s); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
-const plural = (n, one, few, many) => { const a = n % 100, b = n % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
-const ISO_RE = /^\d{4}-\d\d-\d\d$/;
-
-// days: {"2026-12-29": "c" (clean) | "s" (slip) | "x" (cleared)}
-function stats(days, today) {
-  days = days || {};
-  const st = days[today] === 'c' ? 'c' : days[today] === 's' ? 's' : null;
-  let cur = 0;
-  if (st !== 's') { let d = st === 'c' ? today : shift(today, -1); while (days[d] === 'c') { cur++; d = shift(d, -1); } }
-  const clean = Object.keys(days).filter(k => ISO_RE.test(k) && k <= today && days[k] === 'c').sort();
-  let best = 0, run = 0, prev = null;
-  for (const k of clean) { run = prev && shift(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; }
-  return { st, cur, best, last: cur ? 0 : run };
-}
-
-function weekOf(days, created, today) {
-  const out = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = shift(today, -i), v = (days || {})[d];
-    out.push({ d, wd: weekday(d), s: v === 'c' ? 'clean' : v === 's' ? 'slip' : d === today ? 'pending' : created && d < created ? 'before' : 'missed' });
-  }
-  return out;
-}
-
-// The sun travels from the last milestone passed to the next one; on the day a milestone is reached it stands at the far end.
-const MS = [1, 3, 7, 14, 30, 60, 90, 180, 365];
-function milestone(cur) {
-  if (cur <= 0) return { prev: 0, next: 1, p: 0, hit: false };
-  let prev = 0, next = 0;
-  for (const m of MS) { if (m < cur) prev = m; if (!next && m >= cur) next = m; }
-  if (!next) { const k = Math.ceil(cur / 365); next = 365 * k; prev = Math.max(prev, 365 * (k - 1)); }
-  return { prev, next, p: (cur - prev) / (next - prev), hit: cur === next };
-}
-
-// Which thoughts fit this mark: "b" getting back up, "f" a first day, "l" a long run, "a" any day, "m" the thirtieth day.
-function poolFor(quotes, kind, cur, hadHistory) {
-  const has = t => quotes.filter(q => q[1].includes(t)).map(q => q[0]);
-  if (kind === 's') return has('b');
-  if (cur === 30) return has('m');
-  if (cur === 1) return hadHistory ? has('b') : has('f');
-  return cur >= 7 ? [...new Set([...has('a'), ...has('l')])] : has('a');
-}
-// Unseen thoughts first; once all are seen, the ones shown longest ago.
-function pick(pool, seen, rnd) {
-  if (!pool.length) return null;
-  const fresh = pool.filter(id => !seen.includes(id));
-  const from = fresh.length ? fresh : pool.slice().sort((a, b) => seen.indexOf(a) - seen.indexOf(b)).slice(0, Math.max(1, Math.ceil(pool.length / 3)));
-  return from[Math.floor(rnd() * from.length)];
-}
-
-function cleanState(raw) {
-  const out = { v: 1, t: 0, habits: {}, seen: [] };
-  if (!raw || typeof raw !== 'object') return out;
-  const src = raw.habits && typeof raw.habits === 'object' && !Array.isArray(raw.habits) ? raw.habits : {};
-  for (const id of Object.keys(src)) {
-    const h = src[id]; if (!h || typeof h !== 'object' || !/^[\w.~:@+-]{1,80}$/.test(id)) continue;
-    const days = {};
-    if (h.days && typeof h.days === 'object') for (const k of Object.keys(h.days)) if (ISO_RE.test(k) && ['c', 's', 'x'].includes(h.days[k])) days[k] = h.days[k];
-    const q = h.q && typeof h.q === 'object' && ISO_RE.test(String(h.q.d)) && typeof h.q.i === 'string' ? { d: h.q.d, i: h.q.i, k: h.q.k === 's' ? 's' : 'c' } : null;
-    out.habits[id] = { name: String(h.name || 'Без названия').slice(0, 60), created: ISO_RE.test(String(h.created)) ? h.created : '', order: +h.order || 0, days };
-    if (q) out.habits[id].q = q;
-  }
-  if (Array.isArray(raw.seen)) out.seen = raw.seen.filter(x => typeof x === 'string').slice(-200);
-  out.t = +raw.t || 0;
-  return out;
-}
-/*END PURE*/
-
-// [id, tags, author, source, text]. Translated for this app from the Greek and Latin; inner speech in „…“.
-const QUOTES = [
-['ma-5-1', 'af', 'Марк Аврелий', 'Размышления, V, 1', 'Поутру, когда не хочется вставать, держи наготове мысль: я встаю, чтобы делать дело человека.'],
-['ma-5-20', 'a', 'Марк Аврелий', 'Размышления, V, 20', 'Что мешало делу, идёт делу на пользу, и что преграждало путь, помогает в пути.'],
-['ma-7-59', 'a', 'Марк Аврелий', 'Размышления, VII, 59', 'Копай внутри. Внутри источник блага, и он всегда может забить, если всегда копать.'],
-['ma-10-16', 'a', 'Марк Аврелий', 'Размышления, X, 16', 'Не рассуждай больше о том, каким должен быть хороший человек, а будь им.'],
-['ma-4-17', 'af', 'Марк Аврелий', 'Размышления, IV, 17', 'Не живи так, будто тебе предстоит жить десять тысяч лет… Пока живёшь, пока можно, стань хорошим.'],
-['ma-5-16', 'a', 'Марк Аврелий', 'Размышления, V, 16', 'Каковы твои привычные представления, таким будет и твой ум: душа окрашивается представлениями.'],
-['ma-8-36', 'ab', 'Марк Аврелий', 'Размышления, VIII, 36', 'Не смущай себя картиной всей жизни разом… О каждом нынешнем деле спрашивай себя: что в нём такого, чего нельзя вынести?'],
-['ma-5-9', 'b', 'Марк Аврелий', 'Размышления, V, 9', 'Не раздражайся, не падай духом и не опускай рук, если не всегда удаётся поступать по верным правилам. Сбился — возвращайся снова.'],
-['ma-6-11', 'b', 'Марк Аврелий', 'Размышления, VI, 11', 'Когда обстоятельства выбьют тебя из равновесия, скорее возвращайся к себе и не выпадай из лада дольше, чем вынужден. Ты лучше овладеешь ладом, если будешь возвращаться к нему снова и снова.'],
-['sen-71-36', 'af', 'Сенека', 'Письма к Луцилию, 71, 36', 'Желание продвинуться вперёд — уже большая часть продвижения.'],
-['sen-104-26', 'af', 'Сенека', 'Письма к Луцилию, 104, 26', 'Мы не решаемся не потому, что трудно. Трудно потому, что мы не решаемся.'],
-['sen-113-30', 'a', 'Сенека', 'Письма к Луцилию, 113, 30', 'Власть над собой — высшая власть.'],
-['sen-37-4', 'a', 'Сенека', 'Письма к Луцилию, 37, 4', 'Хочешь всё подчинить себе — подчини себя разуму.'],
-['sen-16-1', 'al', 'Сенека', 'Письма к Луцилию, 16, 1', 'Соблюдать решение труднее, чем принять достойное. Нужно упорствовать и прибавлять сил постоянным упражнением, пока добрая воля не станет добрым складом души.'],
-['sen-1-1', 'af', 'Сенека', 'Письма к Луцилию, 1, 1', 'Отвоюй себя для себя самого.'],
-['sen-ira-3-36', 'a', 'Сенека', 'О гневе, III, 36', 'Какой свой недуг ты сегодня исцелил? Какому пороку воспротивился? В чём стал лучше?'],
-['ep-ench-1', 'a', 'Эпиктет', 'Энхиридион, 1', 'Из всего, что есть, одно в нашей власти, другое нет. В нашей власти суждение, порыв, желание, уклонение — словом, всё, что есть наше собственное дело.'],
-['ep-ench-10', 'a', 'Эпиктет', 'Энхиридион, 10', 'Что бы с тобой ни случилось, обратись к себе и ищи, какая у тебя есть сила на этот случай… Выпадет труд — найдёшь выносливость.'],
-['ep-ench-34', 'a', 'Эпиктет', 'Энхиридион, 34', 'Вспомни оба времени: то, когда будешь наслаждаться, и то, когда после наслаждения раскаешься и станешь бранить себя. И противопоставь этому, как будешь рад и как похвалишь себя, если воздержишься.'],
-['ep-ench-51', 'af', 'Эпиктет', 'Энхиридион, 51', 'Состязание уже идёт, Олимпийские игры наступили, откладывать больше нельзя: от одного дня и одного дела зависит, погибнет твой успех или сохранится.'],
-['ep-1-15', 'al', 'Эпиктет', 'Беседы, I, 15', 'Ничто великое не возникает вдруг, даже виноградная гроздь или смоква… Дай ей сперва зацвести, потом завязать плод, потом созреть.'],
-['ep-2-18-1', 'a', 'Эпиктет', 'Беседы, II, 18, 1', 'Всякий навык и всякая способность поддерживается и растёт от соответствующих дел: способность ходить — от ходьбы, бегать — от бега.'],
-['ep-2-18-12', 'm', 'Эпиктет', 'Беседы, II, 18, 12–13', 'Не хочешь быть гневливым — не корми эту привычку… Считай дни, когда ты не гневался: „Прежде я гневался каждый день, потом через день, потом через два, потом через три“. А если пройдёт тридцать дней, принеси жертву богу.'],
-['ep-2-18-13', 'l', 'Эпиктет', 'Беседы, II, 18, 13', 'Привычка сначала слабеет, а потом исчезает совсем.'],
-['ep-4-9', 'b', 'Эпиктет', 'Беседы, IV, 9', 'Мальчик упал. „Вставай, — говорит учитель борьбы, — борись снова, пока не окрепнешь“.'],
-['ep-3-25', 'b', 'Эпиктет', 'Беседы, III, 25', 'Даже если мы сейчас уступили, никто не мешает нам бороться снова. Не нужно ждать четыре года до следующих Олимпийских игр: стоит подняться и прийти в себя — и можно состязаться.'],
-['ar-1103b', 'a', 'Аристотель', 'Никомахова этика, II, 1 (1103b)', 'Поступая справедливо, мы становимся справедливыми, поступая воздержно — воздержными, поступая мужественно — мужественными.'],
-['ar-1104a', 'al', 'Аристотель', 'Никомахова этика, II, 2 (1104a)', 'Воздерживаясь от удовольствий, мы становимся воздержными, а став такими, лучше всего способны от них воздерживаться.'],
-['ar-1098a', 'a', 'Аристотель', 'Никомахова этика, I, 7 (1098a)', 'Одна ласточка не делает весны, и один день тоже. Так и счастливым человека не делает ни один день, ни краткое время.'],
-['pl-626e', 'a', 'Платон', 'Законы, I, 626e', 'Победить самого себя — первая и лучшая из побед.'],
-['aq-51-3', 'al', 'Фома Аквинский', 'Сумма теологии, I–II, q. 51, a. 3', 'Разум не может одним действием целиком одолеть влечение… Поэтому навык добродетели создаётся не одним действием, а многими.'],
-['aq-137-1', 'l', 'Фома Аквинский', 'Сумма теологии, II–II, q. 137, a. 1', 'Долго держаться трудного — уже само по себе особая трудность. Поэтому стойко пребывать в добром, пока оно не будет завершено, — дело особой добродетели.'],
-['aq-123-6', 'a', 'Фома Аквинский', 'Сумма теологии, II–II, q. 123, a. 6', 'Главное дело мужества — выстоять, то есть неколебимо стоять среди опасностей.'],
-['aq-40-1', 'af', 'Фома Аквинский', 'Сумма теологии, I–II, q. 40, a. 1 (сжато)', 'Предмет надежды — благо будущее, трудное, но достижимое.'],
-['aq-55-3', 'a', 'Фома Аквинский', 'Сумма теологии, I–II, q. 55, a. 3 (вслед за Аристотелем)', 'Добродетель — это то, что делает добрым её обладателя и добрыми его дела.'],
-['aug-conf-8-5', 'a', 'Августин', 'Исповедь, VIII, 5, 10', 'Когда привычке не противятся, она становится необходимостью.'],
-['aug-s169', 'l', 'Августин', 'Проповедь 169, 18', 'Скажешь „довольно“ — и ты погиб. Всегда прибавляй, всегда иди, всегда продвигайся.'],
-['mus-51', 'a', 'Мусоний Руф', 'Фр. 51 (Авл Геллий, Аттические ночи, XVI, 1)', 'Сделаешь доброе с трудом — труд пройдёт, а доброе останется. Сделаешь постыдное с удовольствием — удовольствие пройдёт, а постыдное останется.'],
-['her-b85', 'a', 'Гераклит', 'Фр. B 85 (Дильс — Кранц)', 'С сердцем бороться трудно: чего оно хочет, то покупает ценой души.'],
-['dao-64', 'f', 'Лао-цзы', 'Дао дэ цзин, 64', 'Путь в тысячу ли начинается с первого шага.']
-];
-const QMAP = Object.fromEntries(QUOTES.map(q => [q[0], q]));
-
+const { iso, parts, shift, plural, days3, stats, dayState, weekOf, runsOf, totals, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState } = self.V;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const btn = (cls, text, act) => { const b = el('button', cls, text); b.type = 'button'; if (act) b.dataset.act = act; return b; };
 const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-const STATE_WORD = { clean: 'чисто', slip: 'срыв', pending: 'ещё не отмечено', missed: 'не отмечено', before: 'счётчик ещё не запущен' };
+const STATE_WORD = { clean: 'день прожит достойно', slip: 'оступился', pending: 'ещё не отмечено', missed: 'не отмечено', before: 'ещё не начато', future: '' };
+const TITLES = { today: 'Virtues', calendar: 'Календарь', history: 'История', thoughts: 'Мысли', reminders: 'Напоминания', backup: 'Резервная копия' };
 const ICON = {
-  check: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  cross: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-  dots: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="4" cy="10" r="1.7" fill="currentColor"/><circle cx="10" cy="10" r="1.7" fill="currentColor"/><circle cx="16" cy="10" r="1.7" fill="currentColor"/></svg>'
+  check: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cross: '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  dots: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="4" cy="10" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/></svg>'
 };
 
-// Everything lives in this browser's storage and nowhere else. K_OLD holds counters made in the first version of the page.
-const K = 'virtues.state.v1', K_OLD = 'chistye-dni.cache.v1', K_OLDQ = 'chistye-dni.queue.v1', EX = '__example';
+// Everything lives on this device: localStorage for the page, a copy in IndexedDB so the service worker can write reminders.
+const K = 'virtues.state.v1', K_OLD = 'chistye-dni.cache.v1', K_OLDQ = 'chistye-dni.queue.v1', K_PUSH = 'virtues.push.v1';
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-let storageOK = true;
-function loadState() {
-  const cur = read(K);
-  if (cur && cur.habits) return cleanState(cur);
-  const old = read(K_OLD), habits = old && typeof old === 'object' && !Array.isArray(old) ? old : {}, q = read(K_OLDQ);
-  if (Array.isArray(q)) for (const op of q) {
-    const x = habits[op.id];
-    if (op.t === 'create' && !x) habits[op.id] = op.doc; else if (op.t === 'delete') delete habits[op.id];
-    else if (x && op.t === 'mark') (x.days = x.days || {})[op.date] = op.v; else if (x && op.t === 'rename') x.name = op.name;
-  }
-  return cleanState({ habits });
+let state = (() => { const cur = read(K); if (cur && cur.habits) return cleanState(cur); const old = read(K_OLD); return cleanState({ habits: old && typeof old === 'object' && !Array.isArray(old) ? old : {} }); })();
+function mirror() {
+  try {
+    const r = indexedDB.open('virtues', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => { const tx = r.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put(JSON.stringify(state), 'state'); tx.oncomplete = () => r.result.close(); };
+  } catch (e) {}
 }
-let state = loadState();
 function persist() {
   state.t = Date.now();
-  try { localStorage.setItem(K, JSON.stringify(state)); localStorage.removeItem(K_OLD); localStorage.removeItem(K_OLDQ); storageOK = true; }
-  catch (e) { storageOK = false; }
-  $('storage-alert').hidden = storageOK;
+  try { localStorage.setItem(K, JSON.stringify(state)); localStorage.removeItem(K_OLD); localStorage.removeItem(K_OLDQ); } catch (e) {}
+  mirror();
 }
-let day = '', openId = null, asked = false;
-const sigs = {}, lastCur = {};
 
+let day = '', openId = null, asked = false, view = 'today', sel = null, calMonth = null, trad = 'all';
+const sigs = {}, lastCur = {};
+const order = () => { const h = state.habits; return Object.keys(h).sort((a, b) => (h[a].order || 0) - (h[b].order || 0) || (a < b ? -1 : 1)); };
 function leftText() {
   const now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const mins = Math.max(1, Math.ceil((end - now) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
   return h ? h + ' ч ' + m + ' мин' : m + ' мин';
 }
 const left = () => { const s = el('span', null, leftText()); s.dataset.left = ''; return s; };
-const longDate = s => { const [y, m, d] = parts(s); return new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); };
-const days3 = n => plural(n, 'день', 'дня', 'дней');
-
-function example(today) {
-  const days = {}; for (let i = 0; i < 12; i++) days[shift(today, -i)] = 'c';
-  return { name: 'Сладкое после ужина', created: shift(today, -11), order: 0, days, q: { d: today, i: 'ep-2-18-12', k: 'c' } };
-}
+const dmy = (s, opt) => { const [y, m, d] = parts(s); return new Date(y, m - 1, d).toLocaleDateString('ru-RU', opt); };
 
 function quoteFigure(q, cls) {
-  const fig = el('figure', cls), cap = el('figcaption');
-  fig.append(el('blockquote', null, '«' + q[4] + '»'));
-  cap.append(el('b', null, q[2]), ' · ' + q[3]);
+  const fig = el('figure', cls), cap = el('figcaption', 'caps');
+  fig.append(el('blockquote', null, '«' + q[6] + '»'));
+  cap.append(el('b', null, q[4]), ' · ' + q[5]);
   fig.append(cap);
   return fig;
 }
 
+// The dial: an arc from the last milestone to the next, one tick per day, and a small sun that has travelled this far.
 function dialSVG(m, p) {
-  return '<svg viewBox="0 0 300 172" aria-hidden="true"><path class="track" d="M30 140A120 120 0 0 1 270 140"/>' +
-    '<path class="prog" d="M30 140A120 120 0 0 1 270 140" pathLength="100" stroke-dasharray="' + (p * 100).toFixed(2) + ' 100"/>' +
-    '<g class="orb" style="transform:rotate(' + (p * 180).toFixed(2) + 'deg)"><circle class="halo" cx="30" cy="140" r="16"/><circle class="core" cx="30" cy="140" r="9"/></g>' +
-    '<text class="end" x="30" y="169">' + m.prev + '</text><text class="end" x="270" y="169">' + m.next + '</text></svg>';
+  const n = Math.max(1, Math.min(m.next - m.prev, 30)), done = Math.round(p * n);
+  let ticks = '';
+  for (let i = 0; i <= n; i++) {
+    const a = Math.PI * (1 - i / n), c = Math.cos(a), s = Math.sin(a);
+    ticks += '<line class="tick' + (i <= done ? ' on' : '') + '" x1="' + (160 + 120 * c).toFixed(1) + '" y1="' + (172 - 120 * s).toFixed(1) + '" x2="' + (160 + 126 * c).toFixed(1) + '" y2="' + (172 - 126 * s).toFixed(1) + '"/>';
+  }
+  return '<svg viewBox="0 0 320 196" aria-hidden="true"><path class="track" d="M28 172A132 132 0 0 1 292 172"/>' + ticks +
+    '<path class="prog" d="M28 172A132 132 0 0 1 292 172" pathLength="100" stroke-dasharray="' + (p * 100).toFixed(2) + ' 100"/>' +
+    '<g class="orb" style="transform:rotate(' + (p * 180).toFixed(2) + 'deg)"><circle class="halo2" cx="28" cy="172" r="19"/><circle class="halo" cx="28" cy="172" r="12"/><circle class="core" cx="28" cy="172" r="6.5"/></g>' +
+    '<text class="end" x="28" y="193">' + m.prev + '</text><text class="end" x="292" y="193">' + m.next + '</text></svg>';
 }
 
 function fillCard(card, id, h, today, fromCur) {
-  const s = stats(h.days, today), ex = id === EX, m = milestone(s.cur), anim = fromCur != null && fromCur !== s.cur;
-  card.className = 'card' + (ex ? ' example' : '');
+  const s = stats(h.days, today), m = milestone(s.cur), anim = fromCur != null && fromCur !== s.cur, cat = CMAP[h.key];
+  card.className = 'card';
   card.textContent = '';
 
-  const head = el('div', 'card-head');
-  head.append(el('h2', 'name', h.name));
-  if (ex) head.append(el('span', 'chip', 'Пример'));
-  else {
-    const b = el('button', 'more'); b.type = 'button'; b.dataset.act = 'menu'; b.innerHTML = ICON.dots;
-    b.setAttribute('aria-label', 'Действия: ' + h.name); b.setAttribute('aria-expanded', 'false');
-    head.append(b);
-  }
+  const head = el('header', 'card-head'), names = el('div'), more = btn('more', null, 'menu');
+  names.append(el('p', 'eyebrow caps', cat ? cat[2] : 'Virtus'), el('h2', 'vname', h.name));
+  more.innerHTML = ICON.dots; more.setAttribute('aria-label', 'Действия: ' + h.name); more.setAttribute('aria-expanded', 'false');
+  head.append(names, more);
 
-  // When a mark has just been made, draw the sun where it stood and let it travel to its new place.
   const dial = el('div', 'dial'), pFrom = anim ? Math.min(1, Math.max(0, (fromCur - m.prev) / (m.next - m.prev))) : m.p;
   dial.innerHTML = dialSVG(m, pFrom);
   dial.append(el('div', 'num' + (anim ? ' up' : ''), String(s.cur)));
@@ -409,112 +377,191 @@ function fillCard(card, id, h, today, fromCur) {
     if (orb) orb.style.transform = 'rotate(' + (m.p * 180).toFixed(2) + 'deg)';
   }));
 
-  const unit = el('p', 'unit'); unit.append(el('span', 'sr', s.cur + ' '), days3(s.cur) + ' подряд');
-  const mile = el('p', 'mile');
-  if (!s.cur) mile.textContent = 'Первая веха: 1 день';
-  else if (m.hit) mile.append(el('b', null, 'Веха пройдена: ' + m.next + ' ' + days3(m.next)));
-  else mile.textContent = 'До вехи в ' + m.next + ' ' + days3(m.next) + ': ещё ' + (m.next - s.cur);
-  const rec = s.cur >= 2 && s.cur >= s.best ? 'рекордная серия' : s.best > s.cur ? 'рекорд ' + s.best : '';
-  if (rec) mile.append(' · ' + rec);
+  const unit = el('p', 'unit caps'); unit.append(el('span', 'sr', s.cur + ' '), days3(s.cur) + ' подряд');
+  if (m.hit) unit.append(' · ', el('b', null, 'веха'));
+  else if (s.best > s.cur) unit.append(' · рекорд ' + s.best);
 
   const week = el('ol', 'week');
   for (const w of weekOf(h.days, h.created, today)) {
-    const li = el('li', 'day is-' + w.s + (w.d === today ? ' is-today' + (anim ? ' pop' : '') : ''));
-    const mark = el('span', 'mark');
-    if (w.s === 'clean') mark.innerHTML = ICON.check; else if (w.s === 'slip') mark.innerHTML = ICON.cross;
-    li.append(el('span', 'wd', WD[w.wd]), mark, el('span', 'sr', longDate(w.d) + ': ' + STATE_WORD[w.s]));
+    const li = el('li', 'day is-' + w.s + (w.d === today ? ' is-today' + (anim ? ' pop' : '') : '')), mark = el('span', 'mark');
+    if (w.s === 'slip') mark.innerHTML = ICON.cross;
+    li.append(el('span', 'wd', WD[w.wd]), mark, el('span', 'sr', dmy(w.d, { day: 'numeric', month: 'long' }) + ': ' + STATE_WORD[w.s]));
     week.append(li);
   }
 
   const act = el('div', 'act'), q = s.st && h.q && h.q.d === today ? QMAP[h.q.i] : null;
   if (s.st) {
-    const bar = el('div', 'state ' + (s.st === 'c' ? 'clean' : 'slip')), label = el('span');
+    const bar = el('div', 'done caps' + (s.st === 's' ? ' slip' : '')), label = el('span');
     label.innerHTML = s.st === 'c' ? ICON.check : ICON.cross;
-    label.append(s.st === 'c' ? 'Сегодня отмечено' : 'Сегодня срыв');
-    bar.append(label);
-    if (!ex) { const undo = el('button', 'undo', 'Отменить'); undo.type = 'button'; undo.dataset.act = 'clear'; bar.append(undo); }
+    label.append(s.st === 'c' ? 'Отмечено' : 'Оступился');
+    bar.append(label, btn('undo', 'отменить', 'clear'));
     act.append(bar);
-    if (q) act.append(quoteFigure(q, 'quote' + (s.st === 's' ? ' calm' : '') + (fromCur != null ? ' rise' : '')));
-    if (!ex) act.append(el('p', 'note', s.st === 'c' ? 'Следующая отметка завтра.' : 'Серия обнулена, рекорд сохранён. Новая начнётся с завтрашней отметки.'));
+    if (q) act.append(quoteFigure(q, 'quote' + (fromCur != null ? ' rise' : '')));
   } else {
-    const go = el('button', 'primary', 'День прошёл чисто'); go.type = 'button'; go.dataset.act = 'clean';
-    const note = el('p', 'note');
-    if (s.cur) { note.className = 'note warn'; note.append('Отметьте до полуночи, иначе серия сгорит. Осталось ', left(), '.'); }
-    else if (s.last) note.textContent = 'Прошлая серия: ' + s.last + ' ' + days3(s.last) + '. Новая начнётся с сегодняшней отметки.';
-    else note.textContent = 'Счётчик запущен. Отметьте сегодняшний день, когда он пройдёт без этой привычки.';
-    act.append(go, note);
+    act.append(btn('primary', 'День прожит достойно', 'clean'));
+    if (s.cur) { const t = el('p', 'left'); t.append('до полуночи ', left()); act.append(t); }
   }
-  card.append(head, dial, unit, mile, week, act);
-  if (ex) return;
+  card.append(head, dial, unit, week, act);
 
   const panel = el('div', 'panel'); panel.hidden = true;
   const main = el('div', 'pane'); main.dataset.pane = 'main';
-  if (s.st !== 's') {
-    const slip = el('button', 'row danger', 'Сорвался сегодня'); slip.type = 'button'; slip.dataset.act = 'slip';
-    slip.append(el('small', null, 'Серия обнулится, рекорд останется'));
-    main.append(slip);
-  }
-  const rn = el('button', 'row', 'Переименовать'); rn.type = 'button'; rn.dataset.act = 'rename';
-  const del = el('button', 'row', 'Удалить счётчик'); del.type = 'button'; del.dataset.act = 'delete';
-  main.append(rn, del);
-
+  if (s.st !== 's') main.append(btn('row danger', 'Оступился сегодня', 'slip'));
+  main.append(btn('row', 'Переименовать', 'rename'), btn('row', 'Удалить', 'delete'));
   const form = el('form', 'pane'); form.dataset.pane = 'rename'; form.hidden = true; form.autocomplete = 'off';
-  const lab = el('label', null, 'Название'), inp = el('input', 'field');
-  inp.id = 'rn-' + id; inp.type = 'text'; inp.maxLength = 60; lab.htmlFor = inp.id;
-  const pair1 = el('div', 'pair'), ok = el('button', 'plain solid', 'Сохранить'), no1 = el('button', 'plain', 'Отмена');
-  ok.type = 'submit'; no1.type = 'button'; no1.dataset.act = 'back';
-  pair1.append(ok, no1); form.append(lab, inp, pair1);
-
+  const inp = el('input', 'field'); inp.id = 'rn-' + id; inp.type = 'text'; inp.maxLength = 40; inp.setAttribute('aria-label', 'Название');
+  const pair1 = el('div', 'pair'), ok = el('button', 'plain solid', 'Сохранить'); ok.type = 'submit';
+  pair1.append(ok, btn('plain', 'Отмена', 'back')); form.append(inp, pair1);
   const conf = el('div', 'pane'); conf.dataset.pane = 'delete'; conf.hidden = true;
-  const pair2 = el('div', 'pair'), yes = el('button', 'danger-fill', 'Удалить'), no2 = el('button', 'plain', 'Отмена');
-  yes.type = 'button'; yes.dataset.act = 'delete-yes'; no2.type = 'button'; no2.dataset.act = 'back';
-  pair2.append(yes, no2);
-  conf.append(el('p', null, 'Удалить счётчик вместе со всей историей? Вернуть его не получится.'), pair2);
-
+  const pair2 = el('div', 'pair'); pair2.append(btn('danger-fill', 'Удалить с историей', 'delete-yes'), btn('plain', 'Отмена', 'back'));
+  conf.append(pair2);
   panel.append(main, form, conf);
   card.append(panel);
 }
 
-function renderThoughts() {
-  const ids = state.seen.filter(id => QMAP[id]).reverse(), box = $('thoughts-list');
-  $('thoughts-count').textContent = ids.length + ' из ' + QUOTES.length;
+function renderToday(justMarked) {
+  const today = day, h = state.habits, ids = order(), list = $('list');
+  for (const c of [...list.children]) if (!ids.includes(c.dataset.id)) { if (c.dataset.id === openId) openId = null; delete sigs[c.dataset.id]; delete lastCur[c.dataset.id]; c.remove(); }
+  ids.forEach((id, i) => {
+    const s = stats(h[id].days, today);
+    let card = [...list.children].find(c => c.dataset.id === id);
+    const sig = JSON.stringify([h[id].name, h[id].key, today, s, h[id].q, weekOf(h[id].days, h[id].created, today).map(w => w.s)]);
+    if (!card) { card = el('article'); card.dataset.id = id; }
+    if (sigs[id] !== sig && id !== openId) { fillCard(card, id, h[id], today, id === justMarked ? lastCur[id] : null); sigs[id] = sig; lastCur[id] = s.cur; }
+    if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null);
+  });
+}
+
+function tabs(box, items, current, onPick) {
   box.textContent = '';
-  if (!ids.length) box.append(el('p', null, 'Каждая отметка открывает одну мысль. Здесь они собираются.'));
-  for (const id of ids) box.append(quoteFigure(QMAP[id], 'thought'));
+  for (const [id, label] of items) {
+    const b = btn('tab', label); b.setAttribute('aria-pressed', String(id === current));
+    b.addEventListener('click', () => onPick(id)); box.append(b);
+  }
+  box.hidden = items.length < 2;
+}
+const virtueTabs = box => tabs(box, order().map(id => [id, state.habits[id].name]), sel, id => { sel = id; render(); });
+
+function renderCalendar() {
+  virtueTabs($('cal-tabs'));
+  const h = state.habits[sel], today = day, [ty, tm] = parts(today);
+  if (!calMonth) calMonth = [ty, tm];
+  const [y, m] = calMonth, first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate(), grid = $('cal-grid');
+  $('cal-title').textContent = first.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', '');
+  $('cal-next').disabled = y > ty || (y === ty && m >= tm);
+  grid.textContent = '';
+  for (const w of ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']) grid.append(el('span', 'wdh caps', w));
+  for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.append(el('span'));
+  let kept = 0, counted = 0;
+  for (let d = 1; d <= n; d++) {
+    const key = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), s = h ? dayState(h.days, h.created, key, today) : 'future';
+    const c = el('div', 'cd is-' + s); c.append(el('i'), el('span', null, String(d)), el('span', 'sr', STATE_WORD[s]));
+    if (s === 'clean') kept++;
+    if (s === 'clean' || s === 'slip' || s === 'missed') counted++;
+    grid.append(c);
+  }
+  $('cal-sum').textContent = counted ? kept + ' из ' + counted : '';
+}
+
+function renderHistory() {
+  virtueTabs($('his-tabs'));
+  const h = state.habits[sel], tiles = $('his-tiles'), runs = $('his-runs');
+  tiles.textContent = ''; runs.textContent = '';
+  if (!h) { runs.append(el('p', 'empty', 'Пока пусто')); return; }
+  const s = stats(h.days, day), t = totals(h.days, h.created, day);
+  for (const [v, label] of [[s.cur, 'серия'], [s.best, 'рекорд'], [t.kept, 'всего'], [t.attempts, plural(t.attempts, 'попытка', 'попытки', 'попыток')]]) {
+    const tile = el('div', 'tile'); tile.append(el('b', null, String(v)), el('span', 'caps', label)); tiles.append(tile);
+  }
+  const list = runsOf(h.days, day);
+  if (!list.length) runs.append(el('p', 'empty', 'Первая серия впереди'));
+  for (const r of list) {
+    const li = el('li'), same = r.start.slice(0, 4) === day.slice(0, 4), opt = same ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' };
+    li.append(el('span', 'rl', String(r.len)), el('span', 'rd', r.start === r.end ? dmy(r.start, opt) : dmy(r.start, opt) + ' – ' + dmy(r.end, opt)),
+      el('span', 're caps ' + r.ended, r.ended === 'now' ? 'идёт' : r.ended === 'slip' ? 'срыв' : 'пропуск'));
+    runs.append(li);
+  }
+}
+
+function renderThoughts() {
+  const seen = state.seen.filter(id => QMAP[id]).reverse(), have = new Set(seen.map(id => QMAP[id][3]));
+  const items = [['all', 'Все']].concat(Object.keys(TRADS).filter(k => have.has(k)).map(k => [k, TRADS[k]]));
+  if (!items.some(i => i[0] === trad)) trad = 'all';
+  tabs($('th-tabs'), items, trad, id => { trad = id; render(); });
+  const box = $('th-list'), list = seen.filter(id => trad === 'all' || QMAP[id][3] === trad);
+  box.textContent = '';
+  if (!list.length) box.append(el('p', 'empty', 'Каждая отметка открывает мысль'));
+  for (const id of list) box.append(quoteFigure(QMAP[id], 'thought'));
+}
+
+// Reminders: the phone subscribes to push; a twice-daily signal wakes the service worker, which writes the text from the data kept here.
+const secure = location.protocol === 'https:' || location.hostname === 'localhost';
+const pushable = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && secure && window.top === window;
+const b64u = bytes => { let s = ''; for (const c of bytes) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = str => { const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+let remMsg = '';
+async function enablePush() {
+  if ((await Notification.requestPermission()) !== 'granted') { remMsg = 'Уведомления запрещены в настройках телефона.'; return; }
+  const reg = await navigator.serviceWorker.ready;
+  let cfg = read(K_PUSH);
+  if (!cfg || !cfg.pub || !cfg.priv) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
+    cfg = { pub: b64u(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))), priv: (await crypto.subtle.exportKey('jwk', kp.privateKey)).d };
+  }
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && sub.options && sub.options.applicationServerKey && b64u(new Uint8Array(sub.options.applicationServerKey)) !== cfg.pub) { await sub.unsubscribe(); sub = null; }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(cfg.pub) });
+  cfg.sub = sub.toJSON();
+  try { localStorage.setItem(K_PUSH, JSON.stringify(cfg)); } catch (e) {}
+  remMsg = '';
+}
+function renderReminders() {
+  const box = $('rem'), cfg = read(K_PUSH), on = pushable && Notification.permission === 'granted' && cfg && cfg.sub;
+  box.textContent = '';
+  if (!pushable) { box.append(el('p', 'big', 'Только в приложении на экране «Домой»')); return; }
+  box.append(el('p', 'big', on ? 'Включены' : 'Выключены'), el('p', null, '9:00 и 18:00 по Барселоне'));
+  if (!on) {
+    const b = btn('plain solid', 'Включить');
+    b.addEventListener('click', async () => { try { await enablePush(); } catch (e) { remMsg = 'Не получилось включить: ' + (e && e.message ? e.message : 'ошибка'); } render(); });
+    box.append(b);
+  } else {
+    const test = btn('plain', 'Пробное уведомление'), copy = btn('plain solid', 'Скопировать ключ подключения');
+    test.addEventListener('click', async () => {
+      const reg = await navigator.serviceWorker.ready, list = composeReminders(state, new Date());
+      const n = list[0] || { tag: 'virtues', title: 'Virtues', body: 'Добавьте первую добродетель.' };
+      await reg.showNotification(n.title, { body: n.body, tag: n.tag, icon: 'icon-192.png' });
+    });
+    copy.addEventListener('click', async () => {
+      const key = 'VIRTUESPUSH1.' + btoa(JSON.stringify({ v: 1, pub: cfg.pub, priv: cfg.priv, sub: cfg.sub }));
+      try { await navigator.clipboard.writeText(key); remMsg = 'Ключ скопирован.'; } catch (e) { remMsg = key; }
+      render();
+    });
+    box.append(test, copy);
+  }
+  if (remMsg) { const m = el('p', 'msg', remMsg); m.style.wordBreak = 'break-all'; box.append(m); }
 }
 
 function render(justMarked) {
-  const today = iso(new Date()); day = today;
-  const h = state.habits;
-  let ids = Object.keys(h).sort((a, b) => (h[a].order || 0) - (h[b].order || 0) || (a < b ? -1 : 1));
-  const real = ids.length, src = real ? h : { [EX]: example(today) };
-  if (!real) ids = [EX];
-  const list = $('list');
-  for (const c of [...list.children]) if (!ids.includes(c.dataset.id)) { if (c.dataset.id === openId) openId = null; delete sigs[c.dataset.id]; delete lastCur[c.dataset.id]; c.remove(); }
-  let pending = 0, done = 0;
-  ids.forEach((id, i) => {
-    const s = stats(src[id].days, today); if (!s.st) pending++; else if (s.st === 'c') done++;
-    let card = [...list.children].find(c => c.dataset.id === id);
-    const sig = JSON.stringify([src[id].name, today, s, src[id].q, weekOf(src[id].days, src[id].created, today).map(w => w.s)]);
-    if (!card) { card = el('article'); card.dataset.id = id; }
-    if (sigs[id] !== sig && id !== openId) { fillCard(card, id, src[id], today, id === justMarked ? lastCur[id] : null); sigs[id] = sig; lastCur[id] = s.cur; }
-    if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null);
-  });
-
-  $('sky').style.setProperty('--rise', real ? (done / real).toFixed(3) : '.35');
-  $('today').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
-  const sum = $('summary'); sum.textContent = '';
-  if (!real) sum.textContent = 'Добавьте привычку, от которой отказываетесь. Каждая отметка поднимает солнце выше.';
-  else if (pending) sum.append('Отмечено ', el('b', null, (real - pending) + ' из ' + real), '. До полуночи ', left(), '.');
-  else sum.textContent = done === real ? 'Все дни отмечены. Солнце взошло.' : 'Отметки на сегодня сделаны. Завтра новый рассвет.';
-  renderThoughts();
+  day = iso(new Date());
+  const ids = order(), real = ids.length;
+  if (!sel || !state.habits[sel]) sel = ids[0] || null;
+  document.body.dataset.view = view;
+  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + view;
+  for (const a of document.querySelectorAll('[data-nav]')) { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  $('title').textContent = TITLES[view];
+  let done = 0, pending = 0;
+  for (const id of ids) { const s = stats(state.habits[id].days, day); if (s.st === 'c') done++; else if (!s.st) pending++; }
+  $('sky').style.setProperty('--rise', real ? (done / real).toFixed(3) : '.3');
+  $('today').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+  $('summary').textContent = view !== 'today' || !real ? '' : pending ? (real - pending) + ' из ' + real : done === real ? 'День собран' : 'До завтра';
+  if (view === 'today') renderToday(justMarked);
+  else if (view === 'calendar') renderCalendar();
+  else if (view === 'history') renderHistory();
+  else if (view === 'thoughts') renderThoughts();
+  else if (view === 'reminders') renderReminders();
 }
-
 function tick() {
   if (iso(new Date()) !== day) return render();
   const t = leftText(); for (const n of document.querySelectorAll('[data-left]')) n.textContent = t;
 }
-
 function commit(justMarked) {
   persist(); render(justMarked);
   if (!asked) { asked = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} }
@@ -526,10 +573,17 @@ function mark(id, v) {
   const hadHistory = Object.keys(h.days).some(k => k < today && (h.days[k] === 'c' || h.days[k] === 's'));
   h.days[today] = v;
   if (v !== 'x' && !(h.q && h.q.d === today && h.q.k === v)) {
-    const qid = pick(poolFor(QUOTES, v, stats(h.days, today).cur, hadHistory), state.seen, Math.random);
+    const qid = pick(poolFor(v, stats(h.days, today).cur, hadHistory), state.seen, Math.random, themeOf(h));
     if (qid) { h.q = { d: today, i: qid, k: v }; state.seen = state.seen.filter(x => x !== qid).concat(qid); }
   }
   commit(v === 'x' ? null : id);
+}
+function addVirtue(name, key) {
+  name = String(name || '').trim().slice(0, 40); if (!name) return false;
+  const id = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  state.habits[id] = { name, key: key || '', created: iso(new Date()), order: Date.now(), days: {} };
+  closeLayers(); commit();
+  return true;
 }
 
 function closePanels() {
@@ -541,7 +595,7 @@ const showPane = (panel, which) => { for (const p of panel.children) p.hidden = 
 
 $('list').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const card = b.closest('.card'), id = card && card.dataset.id; if (!id || id === EX) return;
+  const card = b.closest('.card'), id = card && card.dataset.id; if (!id) return;
   const act = b.dataset.act, panel = card.querySelector('.panel');
   if (act === 'menu') {
     const open = panel.hidden; closePanels();
@@ -555,25 +609,43 @@ $('list').addEventListener('click', e => {
   else if (act === 'back') showPane(panel, 'main');
   else if (act === 'delete-yes') { closePanels(); delete state.habits[id]; commit(); }
 });
-
 $('list').addEventListener('submit', e => {
   e.preventDefault();
   const card = e.target.closest('.card'), id = card && card.dataset.id, inp = e.target.querySelector('input'); if (!id || !inp || !state.habits[id]) return;
-  const name = inp.value.trim().slice(0, 60);
+  const name = inp.value.trim().slice(0, 40);
   closePanels();
   if (name) state.habits[id].name = name;
   commit();
 });
 
-$('add').addEventListener('submit', e => {
-  e.preventDefault();
-  const inp = $('new-habit'), name = inp.value.trim().slice(0, 60);
-  if (!name) { inp.focus(); return; }
-  const id = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  inp.value = '';
-  state.habits[id] = { name, created: iso(new Date()), order: Date.now(), days: {} };
-  commit();
+// Drawer, sheet and the views behind the menu.
+function closeLayers() {
+  $('drawer').hidden = true; $('sheet').hidden = true; $('scrim').hidden = true;
+  $('menu-btn').setAttribute('aria-expanded', 'false');
+}
+$('menu-btn').addEventListener('click', () => { $('drawer').hidden = false; $('scrim').hidden = false; $('menu-btn').setAttribute('aria-expanded', 'true'); });
+$('scrim').addEventListener('click', closeLayers);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLayers(); });
+$('add-btn').addEventListener('click', () => {
+  const used = new Set(Object.values(state.habits).map(h => h.key).filter(Boolean)), box = $('catalog');
+  box.textContent = '';
+  for (const c of CATALOG) {
+    const b = btn('chip'); b.append(el('b', null, c[1]), el('span', 'caps', c[2])); b.disabled = used.has(c[0]);
+    b.addEventListener('click', () => addVirtue(c[1], c[0])); box.append(b);
+  }
+  $('sheet').hidden = false; $('scrim').hidden = false;
 });
+$('add').addEventListener('submit', e => { e.preventDefault(); const inp = $('new-virtue'); if (addVirtue(inp.value, '')) inp.value = ''; else inp.focus(); });
+function route() {
+  const v = location.hash.slice(1);
+  view = TITLES[v] ? v : 'today';
+  closeLayers(); closePanels(); render();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+for (const a of document.querySelectorAll('[data-nav]')) a.addEventListener('click', () => { if (location.hash.slice(1) === a.dataset.nav || (!location.hash && a.dataset.nav === 'today')) closeLayers(); });
+$('cal-prev').addEventListener('click', () => { let [y, m] = calMonth; if (--m < 1) { m = 12; y--; } calMonth = [y, m]; render(); });
+$('cal-next').addEventListener('click', () => { let [y, m] = calMonth; if (++m > 12) { m = 1; y++; } calMonth = [y, m]; render(); });
 
 // Backup: the whole state as one line of text the person can keep anywhere.
 const encode = () => { const b = new TextEncoder().encode(JSON.stringify(state)); let s = ''; for (const c of b) s += String.fromCharCode(c); return 'VIRTUES1.' + btoa(s); };
@@ -585,15 +657,15 @@ let pendingRestore = null;
 const say = t => { $('backup-msg').textContent = t; };
 $('copy-code').addEventListener('click', async () => {
   const code = encode(), out = $('code-out');
-  try { await navigator.clipboard.writeText(code); out.hidden = true; say('Код скопирован. Вставьте его в заметки или отправьте себе.'); }
-  catch (e) { out.value = code; out.hidden = false; out.focus(); out.select(); say('Скопировать автоматически не получилось. Выделите код в поле и скопируйте его сами.'); }
+  try { await navigator.clipboard.writeText(code); out.hidden = true; say('Код скопирован.'); }
+  catch (e) { out.value = code; out.hidden = false; out.focus(); out.select(); say('Выделите код в поле и скопируйте.'); }
 });
 $('restore').addEventListener('click', () => {
   const next = decode($('code-in').value);
-  if (!next) { say('Это не похоже на код Virtues. Вставьте код целиком, он начинается с VIRTUES1.'); return; }
+  if (!next) { say('Это не код Virtues.'); return; }
   pendingRestore = next;
   const n = Object.keys(next.habits).length, mine = Object.keys(state.habits).length;
-  $('restore-text').textContent = 'В коде ' + n + ' ' + plural(n, 'счётчик', 'счётчика', 'счётчиков') + '. ' + (mine ? 'Они заменят ' + mine + ' ' + plural(mine, 'нынешний', 'нынешних', 'нынешних') + ', вернуть которые не получится.' : 'Восстановить их?');
+  $('restore-text').textContent = 'В коде: ' + n + '. ' + (mine ? 'Сейчас: ' + mine + ', они будут заменены.' : '');
   $('restore-confirm').hidden = false; say('');
 });
 $('restore-no').addEventListener('click', () => { pendingRestore = null; $('restore-confirm').hidden = true; });
@@ -602,19 +674,31 @@ $('restore-yes').addEventListener('click', () => {
   state = pendingRestore; pendingRestore = null; closePanels();
   for (const k of Object.keys(sigs)) delete sigs[k];
   $('restore-confirm').hidden = true; $('code-in').value = '';
-  commit(); say('Счётчики восстановлены.');
+  commit(); say('Восстановлено.');
 });
+
+// Sun rays: narrow wedges of uneven width and strength, two layers turning slowly against each other.
+function rays(node, seed, tint) {
+  let s = seed, a = 0; const stops = [], rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (;;) {
+    const gap = 2 + rnd() * 12, w = 0.8 + rnd() * 4.4, a0 = a + gap, a2 = a0 + w; if (a2 >= 358) break;
+    stops.push('rgba(' + tint + ',0) ' + a0.toFixed(1) + 'deg', 'rgba(' + tint + ',' + (0.1 + rnd() * 0.42).toFixed(2) + ') ' + (a0 + w / 2).toFixed(1) + 'deg', 'rgba(' + tint + ',0) ' + a2.toFixed(1) + 'deg');
+    a = a2;
+  }
+  node.style.background = 'conic-gradient(from ' + Math.floor(rnd() * 360) + 'deg,rgba(' + tint + ',0) 0deg,' + stops.join(',') + ',rgba(' + tint + ',0) 360deg)';
+}
+rays($('r1'), 7, '255,240,206'); rays($('r2'), 23, '255,208,172');
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(tick, 20000);
 
 // A new version reloads the page: keep what was being typed.
-window.claude?.hot?.snapshot(() => ({ draft: $('new-habit').value, code: $('code-in').value }));
-const start = d => { if (d && d.draft) $('new-habit').value = d.draft; if (d && d.code) $('code-in').value = d.code; if (Object.keys(state.habits).length) persist(); render(); };
+window.claude?.hot?.snapshot(() => ({ draft: $('new-virtue').value, code: $('code-in').value }));
+const start = d => { if (d && d.draft) $('new-virtue').value = d.draft; if (d && d.code) $('code-in').value = d.code; if (Object.keys(state.habits).length) persist(); route(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
 // Installed from its own address, the app keeps a copy of itself so it opens without a connection.
-try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+try { if ('serviceWorker' in navigator && secure && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 })();
 </script>
 </body>
