@@ -47,24 +47,22 @@ button,input,textarea{font-family:inherit;color:inherit}
 .sky{position:relative;isolation:isolate;overflow:hidden;overflow:clip;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF6E8;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
  background:linear-gradient(180deg,#0C1B4A 0%,#19388A 44%,#3F74C4 76%,#C4D6EA 100%)}
 body:not([data-view="today"]) .sky{min-height:calc(206px + env(safe-area-inset-top))}
-/* the picture is as wide as the screen and is pinned to the top edge: the header may grow or shrink over it, the menu may open and close, the picture itself never moves. Inside it the clouds drift and the shafts of light turn about the sun, slowly and without ever starting over */
+/* the picture is as wide as the screen and is pinned to the top edge: the header may grow or shrink over it, the menu may open and close, the picture itself never moves. The picture is a photograph taken apart: the still part (the glow and the dark bank), the fan of beams, the big clouds and, nearer, two small dark ones. Every launch starts from the photograph itself; from there the clouds drift to the left and the beams turn about the sun, slowly and without ever starting over */
 .scene{position:absolute;left:0;right:0;top:calc(356px + env(safe-area-inset-top) - min(100vw,480px)*1.3);aspect-ratio:1170/1521;overflow:hidden;opacity:0;transition:opacity 1.2s}
 .sky-on .scene{opacity:1}
 .scene>*{position:absolute}
 .scene img{display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.s-base,.s-front{left:0;top:0;width:100%;height:100%}
+.s-base{left:0;top:0;width:100%;height:100%}
 .s-rays{inset:0;opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
-.s-ray{position:absolute;left:-10%;top:-10%;width:120%;height:120%;transform-origin:50% 67.65%;opacity:0;animation:s-ray 120s linear infinite}
+.s-ray{position:absolute;left:-10%;top:-10%;width:120%;height:120%;transform-origin:48.31% 80.09%;opacity:0;animation:s-ray 120s linear infinite;animation-delay:-36.6s}
 .s-ray.a{opacity:1}
-.s-ray.b{animation-delay:-60s}
-@keyframes s-ray{0%{opacity:0;transform:rotate(-3deg)}11%{opacity:1;transform:rotate(-1.918deg)}50%{opacity:1;transform:rotate(1.918deg)}61%{opacity:0;transform:rotate(3deg)}100%{opacity:0;transform:rotate(-3deg)}}
-.s-band{left:0;width:300%;animation:s-drift 1200s linear infinite;will-change:transform}
-.s-band img{position:absolute;top:0;width:100%;height:100%;transform:translateZ(0)}
-.s-band img:first-child{left:-100%}
-.s-band img:last-child{left:0}
-.s-band.far{top:29.98%;height:36%}
-.s-band.near{top:14%;height:42.01%;animation-duration:720s}
-@keyframes s-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}
+.s-ray.b{animation-delay:-96.6s}
+@keyframes s-ray{0%{opacity:0;transform:rotate(3deg)}11%{opacity:1;transform:rotate(1.918deg)}50%{opacity:1;transform:rotate(-1.918deg)}61%{opacity:0;transform:rotate(-3deg)}100%{opacity:0;transform:rotate(3deg)}}
+.s-band{left:0;width:220.0%;max-width:none;animation:s-drift 900s linear infinite;will-change:transform}
+.s-band.far{top:0.0%;height:76.224%}
+.s-band.near{top:29.371%;height:20.455%;animation-duration:600s}
+@keyframes s-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-54.5455%,0,0)}}
+.s-front{left:0;width:100%;top:72.552%;height:5.594%}
 .s-veil{inset:0;background:linear-gradient(180deg,rgba(3,9,26,.66) 0%,rgba(4,12,34,.60) 40%,rgba(7,18,46,.44) 70%,rgba(9,20,48,.30) 84%,rgba(6,14,34,.42) 100%);opacity:calc((1 - var(--rise))*.8);transition:opacity 1.6s}
 /* white clouds pass behind white lettering: the top of the sky is kept a shade darker for the clock and the menu, and the title carries its own soft shadow */
 .shade{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 96px);pointer-events:none;background:linear-gradient(180deg,rgba(5,13,38,.62) 0%,rgba(5,13,38,.40) 45%,rgba(5,13,38,0) 100%)}
@@ -83,11 +81,11 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 <header class="sky" id="sky" style="--rise:.3">
   <div class="scene" aria-hidden="true">
     <img class="s-base" src="sky-base.jpg" alt="">
-    <div class="s-rays"><img class="s-ray a" src="sky-rays-a.webp" alt=""><img class="s-ray b" src="sky-rays-b.webp" alt=""></div>
+    <div class="s-rays"><img class="s-ray a" src="sky-rays.webp" alt=""><img class="s-ray b" src="sky-rays.webp" alt=""></div>
     <canvas class="s-stars" id="stars" width="2" height="2"></canvas>
+    <img class="s-band far" src="sky-far.webp" alt="">
     <img class="s-front" src="sky-front.webp" alt="">
-    <div class="s-band far"><img src="sky-far.webp" alt=""><img src="sky-far.webp" alt=""></div>
-    <div class="s-band near"><img src="sky-near.webp" alt=""><img src="sky-near.webp" alt=""></div>
+    <img class="s-band near" src="sky-near.webp" alt="">
     <i class="s-hour"></i>
     <i class="s-veil"></i>
   </div>
@@ -1428,9 +1426,11 @@ $('sound').addEventListener('click', () => { state.mute = !state.mute; if (!stat
 { const on = () => document.body.classList.add('sky-on');
   Promise.all([...document.querySelectorAll('.scene img')].map(im => im.decode ? im.decode().catch(() => {}) : new Promise(r => { if (im.complete) r(); else im.onload = im.onerror = r; }))).then(on);
   setTimeout(on, 4000);
-  // every launch opens on a different moment of the same sky (the clouds repeat after an hour)
-  const t = Math.random() * 3600;
-  document.querySelectorAll('.s-band, .s-ray').forEach(el => { el.style.animationDelay = -(t + (el.classList.contains('b') ? 60 : 0)).toFixed(1) + 's'; }); }
+  // Every launch opens on the photograph itself (the styles start the motion there). The app can stay in memory for days,
+  // so after a pause of a minute or more the sky is put back to the photograph as well: nobody was watching it drift.
+  const home = () => document.querySelectorAll('.s-band, .s-ray').forEach(el => { if (el.getAnimations) el.getAnimations().forEach(a => { a.currentTime = 0; }); });
+  let away = 0;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 60000) home(); }); }
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(tick, 20000);

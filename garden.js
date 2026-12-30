@@ -2,7 +2,7 @@
    Everything is drawn on one canvas laid over the sky; all measures are in the points of a 390 x 520 scene and scale with the screen. */
 (function (root) {
 'use strict';
-const W = 390, H = 520, BASE = 394, SUN_X = 195, SUN_Y = 256.9;
+const W = 390, H = 520, BASE = 394, SUN_X = 187.1, SUN_Y = 332.6;
 const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
