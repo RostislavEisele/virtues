@@ -14,11 +14,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preload" as="image" href="sky-dawn.jpg">
-<link rel="preload" as="image" href="sky-lit.jpg">
+<link rel="preload" as="image" href="sky-base.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: one real sky: the sun breaking from behind a cloud bank over misty hills, deep navy overhead, a band of fire on the horizon. It is a rendered photograph-like image in two states (before the sun, and the sun through the clouds) that cross-fade as the day's virtues are marked. Below it everything is navy ink on cool ivory, hairlines and one metal: antique gold, used for what has been earned. Cormorant Garamond for names, numerals and quotations; Golos Text, small and tracked, for the instrument labels. */
+/* Plan: one real sky: the sun breaking from behind a cloud bank over misty hills, deep navy overhead, a band of fire on the horizon. It is a rendered photograph-like picture in layers: shafts of light fan out from the sun across a blue sky and turn slowly, white clouds drift past, and the whole scene brightens as the day's virtues are marked. Below it everything is navy ink on cool ivory, hairlines and one metal: antique gold, used for what has been earned. Cormorant Garamond for names, numerals and quotations; Golos Text, small and tracked, for the instrument labels. */
 :root{--bg:#F4F1EA;--bg0:rgba(244,241,234,0);--surface:#FFFDF9;--ink:#14213D;--muted:#66738C;--line:rgba(20,33,61,.11);--gold:#8E6220;--gold-hi:#EFD39A;--gold-lo:#BE8D3C;--slip:#A8433A;--slip-soft:#F6E4DF;--scrim:rgba(6,14,32,.5);
 --shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 44px -22px rgba(20,44,90,.30),0 2px 8px rgba(20,44,90,.06);
 --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--body:"Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -46,26 +45,54 @@ button,input,textarea{font-family:inherit;color:inherit}
 <style>
 .app{box-sizing:border-box;max-width:480px;min-height:100%;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .sky{position:relative;isolation:isolate;overflow:hidden;overflow:clip;box-sizing:border-box;margin:0 -16px;min-height:calc(356px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 0;color:#FFF6E8;transition:min-height .5s cubic-bezier(.2,.7,.2,1);
- background:linear-gradient(180deg,#040C1E 0%,#0B2456 46%,#356CAE 78%,#9DBBDA 100%)}
+ background:linear-gradient(180deg,#0C1B4A 0%,#19388A 44%,#3F74C4 76%,#C4D6EA 100%)}
 body:not([data-view="today"]) .sky{min-height:calc(206px + env(safe-area-inset-top))}
-/* the picture is as wide as the screen and is pinned to the top edge: the header may grow or shrink over it, the menu may open and close, the picture itself never moves */
-.scene{position:absolute;left:0;right:0;top:calc(356px + env(safe-area-inset-top) - min(100vw,480px)*1.3);aspect-ratio:1170/1521;opacity:0;transition:opacity 1.2s}
+/* the picture is as wide as the screen and is pinned to the top edge: the header may grow or shrink over it, the menu may open and close, the picture itself never moves. Inside it the clouds drift and the shafts of light turn about the sun, slowly and without ever starting over */
+.scene{position:absolute;left:0;right:0;top:calc(356px + env(safe-area-inset-top) - min(100vw,480px)*1.3);aspect-ratio:1170/1521;overflow:hidden;opacity:0;transition:opacity 1.2s}
 .sky-on .scene{opacity:1}
-.scene i{position:absolute;inset:0;background:center/100% 100% no-repeat}
-.scene .dawn{background-image:url(sky-dawn.jpg)}
-.scene .lit{background-image:url(sky-lit.jpg);opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
+.scene>*{position:absolute}
+.scene img{display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.s-base,.s-front{left:0;top:0;width:100%;height:100%}
+.s-rays{inset:0;opacity:calc(.3 + var(--rise)*.7);transition:opacity 1.6s}
+.s-ray{position:absolute;left:-10%;top:-10%;width:120%;height:120%;transform-origin:50% 67.65%;opacity:0;animation:s-ray 120s linear infinite}
+.s-ray.a{opacity:1}
+.s-ray.b{animation-delay:-60s}
+@keyframes s-ray{0%{opacity:0;transform:rotate(-3deg)}11%{opacity:1;transform:rotate(-1.918deg)}50%{opacity:1;transform:rotate(1.918deg)}61%{opacity:0;transform:rotate(3deg)}100%{opacity:0;transform:rotate(-3deg)}}
+.s-band{left:0;width:300%;animation:s-drift 1200s linear infinite;will-change:transform}
+.s-band img{position:absolute;top:0;width:100%;height:100%;transform:translateZ(0)}
+.s-band img:first-child{left:-100%}
+.s-band img:last-child{left:0}
+.s-band.far{top:29.98%;height:36%}
+.s-band.near{top:14%;height:42.01%;animation-duration:720s}
+@keyframes s-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}
+.s-veil{inset:0;background:linear-gradient(180deg,rgba(3,9,26,.66) 0%,rgba(4,12,34,.60) 40%,rgba(7,18,46,.44) 70%,rgba(9,20,48,.30) 84%,rgba(6,14,34,.42) 100%);opacity:calc((1 - var(--rise))*.8);transition:opacity 1.6s}
+/* white clouds pass behind white lettering: the top of the sky is kept a shade darker for the clock and the menu, and the title carries its own soft shadow */
+.shade{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 96px);pointer-events:none;background:linear-gradient(180deg,rgba(5,13,38,.62) 0%,rgba(5,13,38,.40) 45%,rgba(5,13,38,0) 100%)}
 .mist{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,var(--bg0) 0,var(--bg) 88%)}
 .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .icon-btn{appearance:none;width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
-.date{margin:0;opacity:.9;text-shadow:0 1px 10px rgba(3,10,28,.7)}
-.masthead{position:relative;margin-top:8px;text-align:center}
-.masthead h1{margin:0;font:500 50px/1 var(--display);letter-spacing:.015em;text-wrap:balance;text-shadow:0 1px 24px rgba(3,10,28,.6),0 0 3px rgba(3,10,28,.3)}
+.sky .icon-btn svg{filter:drop-shadow(0 0 3px rgba(3,10,28,.75))}
+.date{margin:0;opacity:.95;text-shadow:0 0 5px rgba(3,10,28,.7),0 1px 12px rgba(3,10,28,.75)}
+.masthead{position:relative;isolation:isolate;margin-top:8px;text-align:center}
+.masthead::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:330px;height:150px;margin:-78px 0 0 -165px;pointer-events:none;background:radial-gradient(closest-side,rgba(5,14,42,.38) 0%,rgba(5,14,42,.24) 45%,rgba(5,14,42,0) 100%)}
+.masthead h1{margin:0;font:500 50px/1 var(--display);letter-spacing:.015em;text-wrap:balance;text-shadow:0 1px 22px rgba(3,10,28,.65),0 0 10px rgba(3,10,28,.45),0 0 3px rgba(3,10,28,.4)}
 body:not([data-view="today"]) .masthead h1{font-size:40px}
-.tally{margin:10px 0 0;opacity:.92;text-shadow:0 1px 10px rgba(3,10,28,.75),0 0 2px rgba(3,10,28,.5)}
+.tally{margin:10px 0 0;opacity:.96;text-shadow:0 0 5px rgba(3,10,28,.8),0 1px 12px rgba(3,10,28,.8),0 0 2px rgba(3,10,28,.6)}
 .tally:empty{display:none}
 </style>
 <header class="sky" id="sky" style="--rise:.3">
-  <div class="scene" aria-hidden="true"><i class="dawn"></i><i class="lit"></i></div>
+  <div class="scene" aria-hidden="true">
+    <img class="s-base" src="sky-base.jpg" alt="">
+    <div class="s-rays"><img class="s-ray a" src="sky-rays-a.webp" alt=""><img class="s-ray b" src="sky-rays-b.webp" alt=""></div>
+    <canvas class="s-stars" id="stars" width="2" height="2"></canvas>
+    <img class="s-front" src="sky-front.webp" alt="">
+    <div class="s-band far"><img src="sky-far.webp" alt=""><img src="sky-far.webp" alt=""></div>
+    <div class="s-band near"><img src="sky-near.webp" alt=""><img src="sky-near.webp" alt=""></div>
+    <i class="s-hour"></i>
+    <i class="s-veil"></i>
+  </div>
+  <canvas class="garden-cv" id="garden-cv" hidden role="img" aria-label="Сад добродетели: по дереву на каждую добродетель"></canvas>
+  <div class="shade"></div>
   <div class="mist"></div>
   <div class="bar">
     <button class="icon-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -144,7 +171,9 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 </style>
 <main id="main">
 <section class="view" id="v-today">
+  <div id="top" hidden></div>
   <div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div id="below" hidden></div>
   <button class="add-btn" id="add-btn" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Добродетель</button>
 </section>
 
@@ -218,13 +247,30 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
     <p class="cal-sum caps" id="cal-sum"></p>
   </div>
 </section>
-<section class="view" id="v-stand" hidden>
+<section class="view" id="v-trial" hidden>
   <div class="tabs" id="st-tabs"></div>
-  <div class="pcard" id="st-body"></div>
+  <div class="pcard trial" id="st-body"></div>
+</section>
+<section class="view" id="v-garden" hidden>
+  <div class="tabs" id="g-tabs" style="justify-content:center"></div>
+  <div id="g-garden" style="display:flex;flex-direction:column;gap:16px">
+    <div class="tabs" id="g-vtabs"></div>
+    <div class="pcard g-card" id="g-card"></div>
+  </div>
+  <div id="g-grove" hidden></div>
+</section>
+<section class="view" id="v-year" hidden><div id="yr" style="display:flex;flex-direction:column;gap:16px"></div></section>
+<section class="view" id="v-chronicle" hidden>
+  <div class="pcard chron">
+    <div class="cal-head" style="margin-bottom:12px"><button class="nav" id="ch-prev" type="button" aria-label="Предыдущий месяц">‹</button><h2 id="ch-title"></h2><button class="nav" id="ch-next" type="button" aria-label="Следующий месяц">›</button></div>
+    <div id="ch-text"></div>
+  </div>
+  <div class="pcard" id="ch-per" hidden></div>
 </section>
 <section class="view" id="v-history" hidden>
   <div class="tabs" id="his-tabs"></div>
   <div class="tiles" id="his-tiles"></div>
+  <div id="his-extra" style="display:flex;flex-direction:column;gap:16px"></div>
   <div class="pcard"><ol class="runs" id="his-runs"></ol></div>
 </section>
 <section class="view" id="v-thoughts" hidden>
@@ -276,17 +322,140 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 .about-text{margin:0;font:400 21px/1.36 var(--display);text-wrap:pretty}
 .about-src{margin:0;color:var(--muted);line-height:1.8}
 </style>
+<style>
+/* the day's account, the one-day hold, the garden, the trial, the yearly round */
+.drawer{overflow-y:auto}
+.drawer a{min-height:48px;font-size:25px}
+.drawer a.minor{min-height:44px}
+.hold{margin:0 0 12px;padding:10px 12px;border:1px solid var(--slip);border-radius:14px;color:var(--slip);text-align:center}
+.is-grace .mark{border:1px solid var(--gold-lo)}
+.is-grace .mark::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold-lo)}
+.is-hold .mark{border:1px dashed var(--slip)}
+.cd.is-grace i{border:1px solid var(--gold-lo)}
+.cd.is-hold i{border:1px dashed var(--slip)}
+.vowline{margin:6px 0 0;text-align:center;color:var(--muted)}
+.vowline b{font-weight:600;color:var(--gold)}
+.act .row{margin-top:14px}
+.slim{padding:16px 20px}
+.slim .caps{margin:0;color:var(--muted)}
+.slim .caps.gold{margin-top:8px;color:var(--gold)}
+.slim-row{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.slim-row b{display:block;margin-top:4px;font:500 23px/1.12 var(--display)}
+.slim-row svg{flex:none;color:var(--muted)}
+.intent-form{display:flex;gap:8px;margin-top:10px}
+.intent-form .field{flex:1;min-width:0}
+.intent-text{margin:6px 0 0;font:italic 400 21px/1.3 var(--display);overflow-wrap:anywhere}
+.link{appearance:none;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
+.exam{gap:0;min-height:54%}
+.ex-top{display:flex;justify-content:space-between;color:var(--muted)}
+.ex-day{margin:18px 0 0;color:var(--slip)}
+.ex-latin{margin:18px 0 0;color:var(--gold)}
+.ex-day + .ex-latin{margin-top:6px}
+.ex-name{margin:4px 0 0!important;font:500 31px/1.05 var(--display)!important;overflow-wrap:anywhere}
+.ex-q{margin:14px 0 0;font:italic 400 23px/1.3 var(--display);text-wrap:pretty}
+.answers{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans{position:relative;overflow:hidden;appearance:none;min-height:60px;padding:0 10px;border-radius:30px;font-weight:600;font-size:15px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.ans.yes{border:0;background:linear-gradient(135deg,#F4DFAE 0%,#DDB468 46%,#BC8B3B 100%);color:#14213D;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(120,80,20,.25),0 14px 26px -14px rgba(176,128,48,.85)}
+.ans.no{border:1px solid var(--muted);background:transparent;color:var(--ink)}
+.ans i{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);transition:transform .2s linear;pointer-events:none}
+.ans.yes i{background:rgba(255,255,255,.6)}
+.ans.no i{background:var(--slip-soft)}
+.ans.holding i{transform:scaleX(1)}
+.ans span{position:relative}
+.ex-hint{margin:12px 0 0;min-height:18px;text-align:center;font-size:12.5px;color:var(--muted)}
+.ex-dots{margin-top:14px;display:flex;justify-content:center;gap:6px}
+.ex-dots i{width:4px;height:4px;border-radius:2px;background:var(--muted);opacity:.4}
+.ex-dots i.was{background:var(--gold-lo);opacity:1}
+.ex-dots i.on{width:18px;background:var(--gold-lo);opacity:1}
+.ex-end{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.ex-end h2{font:500 34px/1.05 var(--display)}
+.ex-end p{margin:0}
+.ex-end .caps{color:var(--muted)}
+.ex-end .quote{margin:0;padding-top:14px}
+.garden-cv{position:absolute;left:0;width:100%;aspect-ratio:390/520;top:calc(356px + env(safe-area-inset-top) - min(100vw,480px)*1.0334)}
+body[data-view="garden"] .sky{min-height:calc(356px + env(safe-area-inset-top) + min(100vw,480px)*.3)}
+.g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.g-chip{flex:none;margin:2px 0 0;padding:7px 12px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:10px;white-space:nowrap}
+.g-card{display:flex;flex-direction:column;gap:12px}
+.g-card p{margin:0}
+.g-card .note{font-size:13px;line-height:1.4;color:var(--muted)}
+.g-card .quote{margin:0;padding-top:12px}
+.g-card .quote blockquote{font-size:19px}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plate{margin:0}
+.plate canvas{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
+.plate figcaption{margin-top:8px}
+.plate b{display:block;font:500 21px/1.1 var(--display)}
+.plate span{display:block;margin-top:3px;color:var(--muted);font-size:9.5px}
+/* the trial is read in a hard minute: a dark, quiet page with a gold edge */
+.trial{--surface:#0D1934;--bg:#0A1426;--ink:#F1ECE2;--muted:#A3AFC6;--line:rgba(241,236,226,.14);--gold:#E2BE7E;--gold-hi:#F2D8A2;--gold-lo:#C2913F;--slip:#FF9A8A;background:linear-gradient(180deg,#101F40,#0A1630);border-color:rgba(226,190,126,.34);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 50px -24px rgba(6,14,32,.7)}
+.trial .st-head .caps:first-child{color:var(--gold)}
+.block{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.block>.caps{margin:0;color:var(--muted)}
+.block p{margin:0}
+.letter{font:italic 400 20px/1.36 var(--display);white-space:pre-wrap;overflow-wrap:anywhere}
+.area.plainarea{min-height:120px;font-size:16px;line-height:1.45;word-break:normal}
+.delay-num{font:400 64px/1 var(--display);font-variant-numeric:lining-nums;text-align:center}
+.seals{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.seals::-webkit-scrollbar{display:none}
+.seal{appearance:none;flex:none;width:78px;height:78px;padding:0;border:0;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:3px;background:radial-gradient(circle at 34% 28%,#F6E3B6,#D9AE62 55%,#B4833A);color:#14213D;box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),inset 0 0 0 4px rgba(120,80,20,.4),0 10px 18px -10px rgba(120,84,26,.8);cursor:pointer}
+.seal b{font:600 21px/1 var(--display);letter-spacing:.02em}
+.seal span{max-width:62px;font-size:6.6px;font-weight:600;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.seal.big{width:150px;height:150px;align-self:center;cursor:default}
+.seal.big b{font-size:44px}
+.seal.big span{max-width:120px;font-size:10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pk{appearance:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:transparent;font-size:14px;cursor:pointer}
+.pk[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sheet .caps.q{margin:0;color:var(--muted)}
+.sheet p.note{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.yr h2{margin:4px 0 0;font:500 28px/1.08 var(--display)}
+.yr p{margin:0}
+.yr .caps{color:var(--muted)}
+.yr .caps.gold{color:var(--gold)}
+.yr .text{margin-top:10px;font:400 20px/1.36 var(--display);text-wrap:pretty}
+.yr .src{margin-top:10px}
+.yr .plain{margin-top:14px;width:100%}
+.dlist{list-style:none;margin:10px 0 0;padding:0}
+.dlist li{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.dlist li:first-child{border-top:0;padding-top:0}
+.dlist li:last-child{padding-bottom:0}
+.dlist time{color:var(--muted)}
+.dlist b{font:500 20px/1.1 var(--display)}
+.dlist li.today time{color:var(--gold);font-weight:600}
+.chron .text{margin:0;font:400 20.5px/1.4 var(--display);text-wrap:pretty}
+.chron .text + .text{margin-top:10px}
+.star-grid{margin-top:16px;display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;justify-items:center}
+.star-grid svg{width:18px;height:18px;color:var(--muted);opacity:.28}
+.star-grid svg.on{color:var(--gold-lo);opacity:1}
+.star-grid svg.none{opacity:0}
+.s-stars{left:0;top:0;width:100%;height:100%;opacity:calc((1 - var(--rise))*.55 + var(--night,0));transition:opacity 1.6s}
+.s-hour{inset:0;background:var(--hour-c,transparent);opacity:var(--hour-a,0);transition:opacity 2s,background 2s}
+.mist{pointer-events:none}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.8}
+.snd{appearance:none;display:flex;align-items:center;gap:14px;min-height:44px;padding:0;border:0;background:transparent;font:500 15px/1 var(--body);color:var(--muted);cursor:pointer}
+.snd::before{content:"";width:6px;height:6px}
+body[data-view="garden"] .mist{height:52px}
+.vowrow{grid-template-columns:1fr 1fr 1fr}
+.vowrow .chip{padding:8px 10px}
+.vowrow .chip b{font-size:19px;white-space:nowrap}
+</style>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="drawer" id="drawer" hidden aria-label="Меню">
   <p class="drawer-brand">Virtues</p>
   <a href="#today" data-nav="today">Сегодня</a>
-  <a href="#stand" data-nav="stand">Устоять</a>
+  <a href="#garden" data-nav="garden">Сад добродетели</a>
+  <a href="#trial" data-nav="trial">Испытание</a>
   <a href="#calendar" data-nav="calendar">Календарь</a>
   <a href="#history" data-nav="history">История</a>
+  <a href="#chronicle" data-nav="chronicle">Летопись</a>
+  <a href="#year" data-nav="year">Круг года</a>
   <a href="#thoughts" data-nav="thoughts">Мысли</a>
   <span class="gap"></span>
   <a class="minor" href="#reminders" data-nav="reminders">Напоминания</a>
   <a class="minor" href="#backup" data-nav="backup">Резервная копия</a>
+  <button class="snd" id="sound" type="button">Звук</button>
 </nav>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <h2 id="sheet-title">Добродетель</h2>
@@ -296,6 +465,11 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
     <button class="plain solid" type="submit">Добавить</button>
   </form>
 </div>
+<div class="sheet exam" id="exam" hidden role="dialog" aria-modal="true" aria-labelledby="ex-name">
+  <div class="ex-top caps"><span>Итог дня</span><span id="ex-n"></span></div>
+  <div id="ex-body"></div>
+</div>
+<div class="sheet" id="pane" hidden role="dialog" aria-modal="true"></div>
 <div class="sheet" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-name">
   <div class="about-head"><p class="caps" id="about-latin"></p><h2 id="about-name"></h2></div>
   <p class="about-text" id="about-text"></p>
@@ -303,16 +477,20 @@ body:not([data-view="today"]) .masthead h1{font-size:40px}
 </div>
 
 <script src="core.js"></script>
+<script src="lore.js"></script>
+<script src="tree.js"></script>
+<script src="garden.js"></script>
 <script>
 (() => {
 'use strict';
-const { iso, parts, shift, plural, days3, stats, dayState, weekOf, runsOf, totals, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState, ABOUT, WHY, STEPS, standLead } = self.V;
+const { iso, parts, shift, weekday, plural, days3, stats, dayState, weekOf, openDays, runsOf, totals, settle, treeOf, sealsOf, msList, keptIn, hash, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState, ABOUT, WHY, STEPS, standLead } = self.V;
+const { EXAM, AUTHORS, EXERCISES, DAYS, roman, sealName, readingFor, isoWeek } = self.L, Tree = self.Tree, Garden = self.Garden;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const btn = (cls, text, act) => { const b = el('button', cls, text); b.type = 'button'; if (act) b.dataset.act = act; return b; };
 const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-const STATE_WORD = { clean: 'день прожит достойно', slip: 'оступился', pending: 'ещё не отмечено', missed: 'не отмечено', before: 'ещё не начато', future: '' };
-const TITLES = { today: 'Virtues', stand: 'Устоять', calendar: 'Календарь', history: 'История', thoughts: 'Мысли', reminders: 'Напоминания', backup: 'Резервная копия' };
+const STATE_WORD = { clean: 'день прожит достойно', slip: 'день не прожит достойно', grace: 'день милости', hold: 'ждёт ответа до полуночи', pending: 'ответа ещё нет', missed: 'остался без ответа', before: 'ещё не начато', future: '' };
+const TITLES = { today: 'Virtues', garden: 'Сад добродетели', trial: 'Испытание', calendar: 'Календарь', history: 'История', chronicle: 'Летопись', year: 'Круг года', thoughts: 'Мысли', reminders: 'Напоминания', backup: 'Резервная копия' };
 const ICON = {
   check: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   cross: '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -385,7 +563,7 @@ function fillCard(card, id, h, today, fromCur) {
   card.textContent = '';
 
   const head = el('header', 'card-head'), names = el('div'), tools = el('div', 'head-btns'), info = btn('more', null, 'info'), more = btn('more', null, 'menu');
-  names.append(el('p', 'eyebrow caps', cat ? cat[2] : 'Virtus'), el('h2', 'vname', h.name));
+  names.append(el('p', 'eyebrow caps', (h.w ? 'Добродетель недели · ' : '') + (cat ? cat[2] : 'Virtus')), el('h2', 'vname', h.name));
   info.innerHTML = ICON.info; info.setAttribute('aria-label', 'О добродетели: ' + h.name);
   more.innerHTML = ICON.dots; more.setAttribute('aria-label', 'Действия: ' + h.name); more.setAttribute('aria-expanded', 'false');
   tools.append(info, more); head.append(names, tools);
@@ -401,6 +579,7 @@ function fillCard(card, id, h, today, fromCur) {
 
   const unit = el('p', 'unit caps'); unit.append(el('span', 'sr', s.cur + ' '), days3(s.cur) + ' подряд');
   if (s.best > s.cur) unit.append(' · рекорд ' + s.best);
+  if (s.paused) unit.append(' · на паузе');
 
   const week = el('ol', 'week');
   for (const w of weekOf(h.days, h.created, today)) {
@@ -410,25 +589,31 @@ function fillCard(card, id, h, today, fromCur) {
     week.append(li);
   }
 
-  const act = el('div', 'act'), q = s.st && h.q && h.q.d === today ? QMAP[h.q.i] : null;
+  const act = el('div', 'act'), q = s.st && h.q && h.q.d === today ? QMAP[h.q.i] : null, open = openDays(h, today), yOpen = open.length > 0 && open[0] !== today;
+  if (yOpen) act.append(el('p', 'hold caps', s.paused ? 'Счёт приостановлен · вчера без ответа' : 'Вчера без ответа'));
   if (s.st) {
     const bar = el('div', 'done caps' + (s.st === 's' ? ' slip' : '')), label = el('span');
     label.innerHTML = s.st === 'c' ? ICON.check : ICON.cross;
-    label.append(s.st === 'c' ? 'Отмечено' : 'Оступился');
+    label.append(s.st === 'c' ? 'Отмечено' : 'День не прожит достойно');
     bar.append(label, btn('undo', 'отменить', 'clear'));
     act.append(bar);
+    if (yOpen) { const t = el('p', 'left'); t.append('до полуночи ', left()); act.append(btn('primary', 'Ответить за вчера', 'exam'), t); }
     if (q) act.append(quoteFigure(q, 'quote' + (fromCur != null ? ' rise' : '')));
+    if (s.st === 's') act.append(btn('row', h.slips && h.slips[today] ? 'Разбор записан' : 'Разобрать срыв', 'slipx'));
   } else {
-    act.append(btn('primary', 'День прожит достойно', 'clean'));
-    if (s.cur) { const t = el('p', 'left'); t.append('до полуночи ', left()); act.append(t); }
+    act.append(btn('primary', 'Подвести итог дня', 'exam'));
+    if (s.cur || yOpen) { const t = el('p', 'left'); t.append(yOpen ? 'за вчера и за сегодня · до полуночи ' : 'до полуночи ', left()); act.append(t); }
   }
-  card.append(head, dial, unit, goalLine(s.cur), week, act);
+  card.append(head, dial, unit, goalLine(s.cur));
+  if (h.vow) { const v = vowState(h, today), p = el('p', 'vowline caps'); p.append('Обет · ', el('b', null, 'день ' + Math.min(h.vow.n, v.kept) + ' из ' + h.vow.n)); card.append(p); }
+  if (s.grace) card.append(el('p', 'vowline caps', 'День милости в запасе'));
+  card.append(week, act);
 
   const panel = el('div', 'panel'); panel.hidden = true;
   const main = el('div', 'pane'); main.dataset.pane = 'main';
-  main.append(btn('row', 'Трудная минута', 'stand'));
-  if (s.st !== 's') main.append(btn('row danger', 'Оступился сегодня', 'slip'));
-  main.append(btn('row', 'Переименовать', 'rename'), btn('row', 'Удалить', 'delete'));
+  if (h.w) main.append(btn('row', 'Оставить у себя', 'keep'));
+  else { main.append(btn('row', 'Испытание', 'stand')); if (!h.vow) main.append(btn('row', 'Дать обет', 'vow')); main.append(btn('row', 'Переименовать', 'rename')); }
+  main.append(btn('row', h.w ? 'Убрать' : 'Удалить', 'delete'));
   const form = el('form', 'pane'); form.dataset.pane = 'rename'; form.hidden = true; form.autocomplete = 'off';
   const inp = el('input', 'field'); inp.id = 'rn-' + id; inp.type = 'text'; inp.maxLength = 40; inp.setAttribute('aria-label', 'Название');
   const pair1 = el('div', 'pair'), ok = el('button', 'plain solid', 'Сохранить'); ok.type = 'submit';
@@ -446,7 +631,7 @@ function renderToday(justMarked) {
   ids.forEach((id, i) => {
     const s = stats(h[id].days, today);
     let card = [...list.children].find(c => c.dataset.id === id);
-    const sig = JSON.stringify([h[id].name, h[id].key, today, s, h[id].q, weekOf(h[id].days, h[id].created, today).map(w => w.s)]);
+    const sig = JSON.stringify([h[id].name, h[id].key, today, s, h[id].q, weekOf(h[id].days, h[id].created, today).map(w => w.s), openDays(h[id], today), h[id].vow, h[id].w, !!(h[id].slips && h[id].slips[today])]);
     if (!card) { card = el('article'); card.dataset.id = id; }
     if (sigs[id] !== sig && id !== openId) { fillCard(card, id, h[id], today, id === justMarked ? lastCur[id] : null); sigs[id] = sig; lastCur[id] = s.cur; }
     if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null);
@@ -461,7 +646,7 @@ function tabs(box, items, current, onPick) {
   }
   box.hidden = items.length < 2;
 }
-const virtueTabs = box => tabs(box, order().map(id => [id, state.habits[id].name]), sel, id => { sel = id; render(); });
+const virtueTabs = box => tabs(box, regular().map(id => [id, state.habits[id].name]), sel, id => { sel = id; render(); });
 
 function renderCalendar() {
   virtueTabs($('cal-tabs'));
@@ -488,11 +673,12 @@ function renderHistory() {
   virtueTabs($('his-tabs'));
   const h = state.habits[sel], tiles = $('his-tiles'), runs = $('his-runs');
   tiles.textContent = ''; runs.textContent = '';
-  if (!h) { runs.append(el('p', 'empty', 'Пока пусто')); return; }
+  if (!h) { $('his-extra').textContent = ''; runs.append(el('p', 'empty', 'Пока пусто')); return; }
   const s = stats(h.days, day), t = totals(h.days, h.created, day);
   for (const [v, label] of [[s.cur, 'серия'], [s.best, 'рекорд'], [t.kept, 'всего'], [t.attempts, plural(t.attempts, 'попытка', 'попытки', 'попыток')]]) {
     const tile = el('div', 'tile'); tile.append(el('b', null, String(v)), el('span', 'caps', label)); tiles.append(tile);
   }
+  renderHistoryExtra();
   const list = runsOf(h.days, day);
   if (!list.length) runs.append(el('p', 'empty', 'Первая серия впереди'));
   for (const r of list) {
@@ -514,28 +700,7 @@ function renderThoughts() {
   for (const id of list) box.append(quoteFigure(QMAP[id], 'thought'));
 }
 
-// Устоять: for the minute when giving in is close. How long the person has held, why the virtue is worth keeping, one step to take, one thought.
 let standN = 0;
-function renderStand() {
-  virtueTabs($('st-tabs'));
-  const box = $('st-body'), h = state.habits[sel];
-  box.textContent = '';
-  if (!h) { box.append(el('p', 'empty', 'Сначала выберите добродетель')); return; }
-  const s = stats(h.days, day), cur = s.cur, theme = themeOf(h);
-  let seed = 0; for (const ch of sel + day) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const head = el('div', 'st-head');
-  if (cur) head.append(el('p', 'caps', 'Вы держитесь'), el('p', 'st-num', String(cur)), el('p', 'caps', days3(cur) + (s.best > cur ? ' · рекорд ' + s.best : '')));
-  else head.append(el('p', 'st-num word', 'Первый день'), el('p', 'caps', s.best ? 'рекорд ' + s.best : 'начинается сейчас'));
-  head.append(goalLine(cur));
-  const step = STEPS[(seed + standN) % STEPS.length], stepBox = el('div', 'st-step');
-  stepBox.append(el('p', null, step[0]), el('p', 'caps', step[1]));
-  const all = QUOTES.filter(q => /[al]/.test(q[1])), mine = all.filter(q => theme !== 'G' && q[2].includes(theme)), list = mine.length >= 6 ? mine : all;
-  const acts = el('div', 'st-acts'), hold = btn('primary', 'Держусь'), again = btn('plain', 'Другая мысль');
-  hold.addEventListener('click', () => { location.hash = '#today'; });
-  again.addEventListener('click', () => { standN++; render(); });
-  acts.append(hold, again);
-  box.append(head, el('p', 'st-text', standLead(cur)), el('p', 'st-text st-why', WHY[h.key] || WHY['']), stepBox, quoteFigure(list[(seed + standN * 7) % list.length], 'quote st-quote'), acts);
-}
 
 // Reminders: the phone subscribes to push; a twice-daily signal wakes the service worker, which writes the text from the data kept here.
 const secure = location.protocol === 'https:' || location.hostname === 'localhost';
@@ -586,23 +751,31 @@ function renderReminders() {
 
 function render(justMarked) {
   day = iso(new Date());
+  settleNow();
   const ids = order(), real = ids.length;
-  if (!sel || !state.habits[sel]) sel = ids[0] || null;
+  if (!sel || !state.habits[sel] || state.habits[sel].w) sel = regular()[0] || null;
   document.body.dataset.view = view;
   for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + view;
   for (const a of document.querySelectorAll('[data-nav]')) { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   $('title').textContent = TITLES[view];
+  $('sound').textContent = 'Звук: ' + (state.mute ? 'выключен' : 'включён');
   let done = 0, pending = 0;
   for (const id of ids) { const s = stats(state.habits[id].days, day); if (s.st === 'c') done++; else if (!s.st) pending++; }
   $('sky').style.setProperty('--rise', real ? (done / real).toFixed(3) : '.3');
   $('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
   $('summary').textContent = view !== 'today' || !real ? '' : pending ? (real - pending) + ' из ' + real : done === real ? 'День собран' : 'До завтра';
-  if (view === 'today') renderToday(justMarked);
-  else if (view === 'stand') renderStand();
+  $('garden-cv').hidden = view !== 'garden';
+  if (view !== 'garden' && gStop) gStop();
+  if (view === 'today') { renderToday(justMarked); renderSlim(); }
+  else if (view === 'trial') renderTrial();
+  else if (view === 'garden') renderGarden();
   else if (view === 'calendar') renderCalendar();
   else if (view === 'history') renderHistory();
+  else if (view === 'chronicle') renderChronicle();
+  else if (view === 'year') renderYear();
   else if (view === 'thoughts') renderThoughts();
   else if (view === 'reminders') renderReminders();
+  skyExtras();
 }
 function tick() {
   if (iso(new Date()) !== day) return render();
@@ -613,16 +786,21 @@ function commit(justMarked) {
   if (!asked) { asked = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} }
 }
 
-function mark(id, v) {
-  const h = state.habits[id]; if (!h) return;
-  const today = iso(new Date());
-  const hadHistory = Object.keys(h.days).some(k => k < today && (h.days[k] === 'c' || h.days[k] === 's'));
-  h.days[today] = v;
-  if (v !== 'x' && !(h.q && h.q.d === today && h.q.k === v)) {
-    const qid = pick(poolFor(v, stats(h.days, today).cur, hadHistory), state.seen, Math.random, themeOf(h));
+// An answer for a day: 'c' kept, 's' not, 'x' taken back. Returns the milestone this answer reached, if any.
+function mark(id, v, d) {
+  const h = state.habits[id]; if (!h) return null;
+  const today = iso(new Date()); d = d || today;
+  const hadHistory = Object.keys(h.days).some(k => k < d && (h.days[k] === 'c' || h.days[k] === 's')), before = stats(h.days, today).cur;
+  h.days[d] = v;
+  const s = stats(h.days, today);
+  if (d === today && v !== 'x' && !(h.q && h.q.d === today && h.q.k === v)) {
+    // this month's author is heard a little more often than the others
+    let pool = poolFor(v, s.cur, hadHistory); const who = AUTHORS[new Date().getMonth()][0], his = pool.filter(i => QMAP[i][4].includes(who) && !state.seen.includes(i));
+    if (his.length && Math.random() < 0.4) pool = his;
+    const qid = pick(pool, state.seen, Math.random, themeOf(h));
     if (qid) { h.q = { d: today, i: qid, k: v }; state.seen = state.seen.filter(x => x !== qid).concat(qid); }
   }
-  commit(v === 'x' ? null : id);
+  return { hit: v === 'c' && s.cur > before && milestone(s.cur).hit ? s.cur : 0 };
 }
 function addVirtue(name, key) {
   name = String(name || '').trim().slice(0, 40); if (!name) return false;
@@ -648,14 +826,16 @@ $('list').addEventListener('click', e => {
     if (open) { panel.hidden = false; showPane(panel, 'main'); openId = id; b.setAttribute('aria-expanded', 'true'); } else render();
   }
   else if (act === 'info') openAbout(id);
-  else if (act === 'stand') { closePanels(); sel = id; standN = 0; location.hash = '#stand'; }
-  else if (act === 'clean') mark(id, 'c');
-  else if (act === 'clear') mark(id, 'x');
-  else if (act === 'slip') { closePanels(); mark(id, 's'); }
+  else if (act === 'stand') { closePanels(); sel = id; standN = 0; location.hash = '#trial'; }
+  else if (act === 'exam') openExam(id);
+  else if (act === 'clear') { if (state.habits[id].storm === day) delete state.habits[id].storm; mark(id, 'x'); commit(); }
+  else if (act === 'slipx') openSlip(id, day);
+  else if (act === 'vow') { closePanels(); openVow(id); }
+  else if (act === 'keep') { closePanels(); state.fr.skip = state.habits[id].w; delete state.habits[id].w; state.habits[id].order = Date.now(); commit(); }
   else if (act === 'rename') { showPane(panel, 'rename'); const inp = panel.querySelector('input'); inp.value = (state.habits[id] || {}).name || ''; inp.focus(); }
   else if (act === 'delete') showPane(panel, 'delete');
   else if (act === 'back') showPane(panel, 'main');
-  else if (act === 'delete-yes') { closePanels(); delete state.habits[id]; commit(); }
+  else if (act === 'delete-yes') { closePanels(); if (state.habits[id].w) state.fr.skip = state.habits[id].w; delete state.habits[id]; commit(); }
 });
 $('list').addEventListener('submit', e => {
   e.preventDefault();
@@ -677,7 +857,7 @@ function openAbout(id) {
 
 // Drawer, sheet and the views behind the menu.
 function closeLayers() {
-  $('drawer').hidden = true; $('sheet').hidden = true; $('about').hidden = true; $('scrim').hidden = true;
+  $('drawer').hidden = true; $('sheet').hidden = true; $('about').hidden = true; $('exam').hidden = true; $('pane').hidden = true; $('scrim').hidden = true;
   $('menu-btn').setAttribute('aria-expanded', 'false');
 }
 $('menu-btn').addEventListener('click', () => { $('drawer').hidden = false; $('scrim').hidden = false; $('menu-btn').setAttribute('aria-expanded', 'true'); });
@@ -694,8 +874,10 @@ $('add-btn').addEventListener('click', () => {
 });
 $('add').addEventListener('submit', e => { e.preventDefault(); const inp = $('new-virtue'); if (addVirtue(inp.value, '')) inp.value = ''; else inp.focus(); });
 function route() {
-  const v = location.hash.slice(1);
+  let v = location.hash.slice(1); if (v === 'stand') v = 'trial';
+  const was = view;
   view = TITLES[v] ? v : 'today';
+  if (view === 'trial' && was !== 'trial') bell(196, 0.5, 6);          // the trial is entered to the stroke of a bell
   closeLayers(); closePanels(); render();
   scrollTo(0, 0); $('sky').scrollTop = 0;
 }
@@ -734,8 +916,521 @@ $('restore-yes').addEventListener('click', () => {
   commit(); say('Восстановлено.');
 });
 
-// The sky is a picture: show it once it has arrived, so it never pops in half-loaded.
-{ const im = new Image(); const on = () => document.body.classList.add('sky-on'); im.onload = on; im.onerror = on; im.src = 'sky-lit.jpg'; if (im.complete) on(); }
+// ───────────────────────── the day's account, the garden, the trial, the yearly round ─────────────────────────
+const regular = () => order().filter(id => !state.habits[id].w);
+const monday = d => shift(d, -((weekday(d) + 6) % 7));
+const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const chev = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const longDate = d => dmy(d, { day: 'numeric', month: 'long' });
+
+// Sound: a bell for a kept day, a low toll for a lost one, thunder for the storm. Nothing sounds when sound is off; the phone's own mute switch silences it too.
+let actx = null;
+function audio() {
+  if (state.mute) return null;
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; actx = actx || new A(); if (actx.state === 'suspended') actx.resume(); return actx; } catch (e) { return null; }
+}
+addEventListener('pointerup', () => { audio(); }, { passive: true });
+function bell(f, vol, len) {
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = vol == null ? 0.5 : vol; out.connect(c.destination);
+  for (const [r, g, d] of [[0.5, 0.22, 1], [1, 1, 0.9], [1.183, 0.5, 0.62], [1.506, 0.36, 0.5], [2, 0.55, 0.42], [2.514, 0.22, 0.32], [2.662, 0.18, 0.28], [3.011, 0.16, 0.22], [4.166, 0.1, 0.16], [5.433, 0.06, 0.12]]) {
+    const o = c.createOscillator(), a = c.createGain(), life = (len || 4) * d;
+    o.frequency.value = f * r; a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g * 0.22, t + 0.006); a.gain.exponentialRampToValueAtTime(0.0001, t + life);
+    o.connect(a); a.connect(out); o.start(t); o.stop(t + life + 0.05);
+  }
+}
+function thunder() {
+  const c = audio(); if (!c) return;
+  const n = c.sampleRate * 4, buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+  let last = 0; for (let i = 0; i < n; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+  const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + 0.01;
+  src.buffer = buf; lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(90, t + 3.2);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.03); g.gain.exponentialRampToValueAtTime(0.25, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.8);
+  src.connect(lp); lp.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 4);
+}
+
+// What is put right whenever the day is looked at: days of grace, the virtue of the week, vows, the delay timer.
+const fresh = { vows: [], stood: null };
+function weekly(today) {
+  const w = monday(today), ids = Object.keys(state.habits), cur = ids.find(id => state.habits[id].w);
+  let ch = false;
+  if (cur && (state.habits[cur].w !== w || !state.fr.on)) {
+    const h = state.habits[cur], end = shift(h.w, 6), from = h.created > h.w ? h.created : h.w;
+    state.fr.log.push({ w: h.w, key: h.key, kept: keptIn(h.days, h.w, end), of: Math.max(1, Math.min(7, Math.round((Date.parse(end) - Date.parse(from)) / 864e5) + 1)) });
+    delete state.habits[cur]; ch = true;
+  }
+  if (state.fr.on && state.fr.skip !== w && regular().length && !Object.keys(state.habits).some(id => state.habits[id].w === w)) {
+    const used = new Set(Object.values(state.habits).map(h => h.key)), log = state.fr.log, last = log.length ? log[log.length - 1].key : null, from = last ? CATALOG.findIndex(c => c[0] === last) + 1 : 0;
+    for (let i = 0; i < CATALOG.length; i++) {
+      const c = CATALOG[(from + i) % CATALOG.length];
+      if (!used.has(c[0])) { state.habits['w' + w.replace(/-/g, '')] = { name: c[1], key: c[0], created: today, order: 9e15, days: {}, w }; ch = true; break; }
+    }
+  }
+  return ch;
+}
+function vowState(h, today) {
+  const v = h.vow, yd = shift(today, -1); let kept = 0;
+  for (let d = v.from; d <= today; d = shift(d, 1)) { const x = h.days[d]; if (x === 's') return { broken: d, kept }; if (x === 'c') kept++; else if (x !== 'g' && d < yd) return { broken: d, kept }; }
+  return { kept, done: kept >= v.n };
+}
+function vowsCheck(today) {
+  let ch = false;
+  for (const id of Object.keys(state.habits)) {
+    const h = state.habits[id]; if (!h.vow) continue;
+    const s = vowState(h, today);
+    if (s.broken || s.done) { (h.vows = h.vows || []).push({ n: h.vow.n, from: h.vow.from, to: s.broken || today, kept: !!s.done }); if (s.done) fresh.vows.push({ id, n: h.vow.n }); delete h.vow; ch = true; }
+  }
+  return ch;
+}
+function delayCheck() {
+  const d = state.delay; if (!d) return false;
+  if (!state.habits[d.id]) { state.delay = null; return true; }
+  if (Date.now() < d.until) return false;
+  const h = state.habits[d.id]; h.stood = (h.stood || 0) + 1; state.delay = null; fresh.stood = d.id; bell(392, 0.45, 5);
+  return true;
+}
+function settleNow() {
+  const today = iso(new Date());
+  let ch = settle(state, today);
+  if (weekly(today)) ch = true;
+  if (vowsCheck(today)) ch = true;
+  if (delayCheck()) ch = true;
+  if (ch) persist();
+}
+
+// A second sheet whose content is built for the occasion: a seal, a vow, the account of a slip.
+function openPane(fill) { const p = $('pane'); closeLayers(); p.textContent = ''; fill(p); p.hidden = false; $('scrim').hidden = false; p.scrollTop = 0; }
+
+// A button that has to be held: the ring of a deliberate act. Enter or Space answers at once, for the keyboard.
+function holdBtn(cls, label, ms, fn) {
+  const b = btn(cls), fill = el('i');
+  b.append(fill, el('span', null, label));
+  let timer = 0;
+  const cancel = () => { if (!timer) return; clearTimeout(timer); timer = 0; fill.style.transitionDuration = ''; b.classList.remove('holding'); };
+  b.addEventListener('pointerdown', e => {
+    if (timer || e.button > 0) return;
+    e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) {}
+    audio(); fill.style.transitionDuration = ms + 'ms'; b.classList.add('holding');
+    timer = setTimeout(() => { timer = 0; fn(); }, ms);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, cancel);
+  b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); fn(); } });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  return b;
+}
+
+// Seals: every milestone reached leaves one, with a Roman numeral and a Latin name; each has a reading.
+function sealEl(m, tag) { const s = el(tag || 'button', 'seal'); if (!tag) s.type = 'button'; s.append(el('b', null, roman(m)), el('span', null, sealName(m))); return s; }
+function openSeal(m, d, vname) {
+  openPane(p => {
+    const big = sealEl(m, 'div'), r = readingFor(m), blk = el('div', 'block');
+    big.classList.add('big');
+    blk.append(el('p', 'caps', 'Чтение вехи'), el('p', 'about-text', r[0] + ', ' + r[1]), el('p', 'note', r[2]));
+    p.append(el('p', 'caps q', vname + (d ? ' · ' + dmy(d, { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '') : '')), el('h2', null, 'Веха ' + m), big, blk);
+  });
+}
+
+// A vow: a term in which the virtue is kept without a single lapse. It cannot be taken back: it is kept or broken.
+function openVow(id) {
+  const h = state.habits[id]; if (!h) return;
+  let n = 40;
+  openPane(p => {
+    const row = el('div', 'chips vowrow');
+    for (const [k, lat] of [[7, 'Septem'], [40, 'Quadraginta'], [100, 'Centum']]) {
+      const b = btn('chip'); b.append(el('b', null, k + ' ' + days3(k)), el('span', 'caps', lat)); b.setAttribute('aria-pressed', String(k === n));
+      b.addEventListener('click', () => { n = k; for (const c of row.children) c.setAttribute('aria-pressed', String(c === b)); });
+      row.append(b);
+    }
+    const go = holdBtn('ans yes', 'Дать обет', 1200, () => { h.vow = { n, from: day }; closeLayers(); bell(392, 0.45, 5); commit(); });
+    p.append(el('h2', null, 'Обет'), el('p', 'note', h.name + '. Обет нельзя снять: он исполняется или нарушается.'), row, go, el('p', 'ex-hint', 'удерживайте кнопку'));
+  });
+}
+
+// The account of a slip: when, where, what came before, what to do differently. Three taps and a line.
+const SLIP_Q = [['w', 'Когда', ['утром', 'днём', 'вечером', 'ночью']], ['p', 'Где', ['дома', 'на работе', 'в пути', 'в гостях']], ['c', 'Что было перед этим', ['усталость', 'гнев', 'скука', 'одиночество', 'праздность', 'чужое слово']]];
+function openSlip(id, d) {
+  const h = state.habits[id]; if (!h) return;
+  const cur = Object.assign({ w: '', p: '', c: '', n: '' }, (h.slips || {})[d]);
+  openPane(p => {
+    p.append(el('h2', null, 'Разбор срыва'));
+    for (const [k, label, opts] of SLIP_Q) {
+      const row = el('div', 'pick');
+      for (const o of opts) {
+        const b = btn('pk', o); b.setAttribute('aria-pressed', String(cur[k] === o));
+        b.addEventListener('click', () => { cur[k] = cur[k] === o ? '' : o; for (const c of row.children) c.setAttribute('aria-pressed', String(c.textContent === cur[k])); });
+        row.append(b);
+      }
+      p.append(el('p', 'caps q', label), row);
+    }
+    const ta = el('textarea', 'field area plainarea'), save = btn('plain solid', 'Сохранить');
+    ta.maxLength = 400; ta.value = cur.n; ta.setAttribute('aria-label', 'Что сделаю иначе');
+    save.addEventListener('click', () => { cur.n = ta.value.trim(); (h.slips = h.slips || {})[d] = cur; closeLayers(); commit(); });
+    p.append(el('p', 'caps q', 'Что сделаю иначе'), ta, save);
+  });
+}
+
+// ── The day's account. One question for each virtue and each day still open (yesterday, if it went unanswered, then today), two answers, both held.
+let exam = null;
+function examSteps(first) {
+  const ids = order(), seq = first && ids.includes(first) ? [first].concat(ids.filter(x => x !== first)) : ids, list = [];
+  for (const id of seq) for (const d of openDays(state.habits[id], day)) list.push({ id, d });
+  return list;
+}
+function openExam(first) {
+  const steps = examSteps(first); if (!steps.length) return;
+  exam = { steps, i: 0, res: [] }; closeLayers(); closePanels();
+  $('exam').hidden = false; $('scrim').hidden = false; renderExam();
+}
+function answer(v) {
+  const st = exam.steps[exam.i], r = mark(st.id, v, st.d);
+  exam.res.push({ id: st.id, d: st.d, v, hit: r ? r.hit : 0 });
+  if (v === 'c') bell(st.d === day ? 523.25 : 466.16, 0.5, 4); else bell(130.8, 0.6, 5);
+  exam.i++; commit(st.id); renderExam();
+}
+function renderExam() {
+  const box = $('ex-body'), x = exam, n = x.steps.length;
+  box.textContent = ''; $('exam').scrollTop = 0;
+  if (x.i >= n) return renderExamEnd();
+  const st = x.steps[x.i], h = state.habits[st.id], cat = CMAP[h.key], yest = st.d !== day;
+  $('ex-n').textContent = (x.i + 1) + ' из ' + n;
+  if (yest) box.append(el('p', 'ex-day caps', 'За вчера · ' + longDate(st.d)));
+  const name = el('h2', 'ex-name', h.name); name.id = 'ex-name';
+  box.append(el('p', 'ex-latin caps', (h.w ? 'Добродетель недели · ' : '') + (cat ? cat[2] : 'Virtus')), name, el('p', 'ex-q', (EXAM[h.key] || EXAM['']).replace('{д}', yest ? 'вчера' : 'сегодня')));
+  const row = el('div', 'answers'), dots = el('div', 'ex-dots');
+  row.append(holdBtn('ans yes', 'Да, достойно', 900, () => answer('c')), holdBtn('ans no', 'Нет', 1700, () => answer('s')));
+  for (let i = 0; i < n && n > 1; i++) dots.append(el('i', i === x.i ? 'on' : i < x.i ? 'was' : ''));
+  dots.setAttribute('aria-hidden', 'true');
+  box.append(row, el('p', 'ex-hint', 'удерживайте кнопку'), dots);
+}
+const stormDue = () => regular().some(id => { const h = state.habits[id], t = treeOf(h, id, day); return t.state === 'dead' && h.storm !== t.broke; });
+function renderExamEnd() {
+  const box = $('ex-body'), res = exam.res, yes = res.filter(r => r.v === 'c').length, no = res.length - yes, end = el('div', 'ex-end');
+  const all = order().every(id => stats(state.habits[id].days, day).st === 'c'), struck = stormDue();
+  $('ex-n').textContent = '';
+  const title = el('h2', null, all ? 'День собран' : 'Итог подведён'); title.id = 'ex-name';
+  end.append(title, el('p', 'caps', 'Достойно: ' + yes + (no ? ' · нет: ' + no : '')));
+  const seals = res.filter(r => r.hit);
+  if (seals.length) {
+    const row = el('div', 'seals');
+    for (const r of seals) { const s = sealEl(r.hit); s.setAttribute('aria-label', 'Веха ' + r.hit + ': ' + state.habits[r.id].name); s.addEventListener('click', () => openSeal(r.hit, r.d, state.habits[r.id].name)); row.append(s); }
+    end.append(row);
+  }
+  for (const v of fresh.vows.splice(0)) if (state.habits[v.id]) end.append(el('p', 'about-text', 'Обет на ' + v.n + ' ' + days3(v.n) + ' исполнен: ' + state.habits[v.id].name + '.'));
+  if (state.intent[day]) end.append(el('p', 'caps', 'Утром вы намеревались'), el('p', 'intent-text', state.intent[day]));
+  const last = res.slice().reverse().find(r => r.d === day && state.habits[r.id] && state.habits[r.id].q && state.habits[r.id].q.d === day), q = last && QMAP[state.habits[last.id].q.i];
+  if (q) end.append(quoteFigure(q, 'quote'));
+  const go = btn('primary', struck ? 'В сад' : 'Готово');
+  go.addEventListener('click', () => { closeLayers(); if (struck) location.hash = '#garden'; });
+  end.append(go); box.append(end);
+}
+
+// ── Today: the morning intention above the cards, the exercise of the week below them.
+function renderSlim() {
+  const top = $('top'), below = $('below'), has = regular().length > 0;
+  if (!top.contains(document.activeElement)) {
+    top.textContent = '';
+    const mine = state.intent[day];
+    if (has && (mine || new Date().getHours() < 12)) {
+      const card = el('div', 'pcard slim');
+      if (mine && intentEdit !== day) {
+        const ch = btn('link', 'изменить'); ch.addEventListener('click', () => { intentEdit = day; render(); $('intent-in') && $('intent-in').focus(); });
+        const head = el('div', 'g-head'); head.append(el('p', 'caps', 'Намерение дня'), ch); ch.style.minHeight = '20px';
+        card.append(head, el('p', 'intent-text', mine));
+      } else {
+        const f = el('form', 'intent-form'), inp = el('input', 'field'), ok = el('button', 'plain solid', 'Принять');
+        inp.id = 'intent-in'; inp.type = 'text'; inp.maxLength = 200; inp.placeholder = 'Сегодня я…'; inp.setAttribute('aria-label', 'Намерение на день'); inp.autocomplete = 'off'; inp.value = mine || ''; ok.type = 'submit';
+        f.append(inp, ok);
+        f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value.trim(); if (t) state.intent[day] = t; else delete state.intent[day]; intentEdit = null; inp.blur(); commit(); });
+        card.append(el('p', 'caps', 'Намерение на день'), f);
+      }
+      top.append(card);
+    }
+    top.hidden = !top.children.length;
+  }
+  below.textContent = '';
+  if (has) {
+    const [y, m, d] = parts(day), wk = isoWeek(y, m, d), ex = EXERCISES[(wk.week - 1) % EXERCISES.length], md = day.slice(5), mem = DAYS.filter(x => x[0] === md);
+    const card = el('div', 'pcard slim'), row = btn('slim-row'), txt = el('div');
+    txt.append(el('p', 'caps', 'Упражнение недели'), el('b', null, ex[0]));
+    for (const x of mem) txt.append(el('p', 'caps gold', 'Сегодня · ' + x[1] + ': ' + x[2]));
+    row.append(txt); row.insertAdjacentHTML('beforeend', chev);
+    row.addEventListener('click', () => { location.hash = '#year'; });
+    card.append(row); below.append(card);
+  }
+  below.hidden = !below.children.length;
+}
+let intentEdit = null;
+
+// ── The Garden.
+let gTab = 'garden', gStop = null, gTrees = [];
+function gardenTrees() {
+  const ids = regular(), pos = Garden.place(ids.length);
+  return ids.map((id, i) => { const h = state.habits[id], t = treeOf(h, id, day); return Object.assign({ id, t, dead: t.state === 'dead', due: t.state === 'dead' && h.storm !== t.broke, seed: t.seed, form: t.form, day: t.day }, pos[i]); });
+}
+function gardenCard() {
+  const box = $('g-card'), tr = gTrees.find(t => t.id === sel), h = state.habits[sel];
+  box.textContent = '';
+  if (!tr || !h) { box.append(el('p', 'empty', 'Сад начинается с первой добродетели')); return ''; }
+  const cat = CMAP[h.key], head = el('div', 'g-head'), names = el('div'), t = tr.t, s = stats(h.days, day);
+  names.append(el('p', 'eyebrow caps', cat ? cat[2] : 'Virtus'), el('h2', 'vname', h.name));
+  head.append(names, el('p', 'g-chip caps', t.state === 'seed' ? 'семя' : t.day + ' ' + days3(t.day)));
+  box.append(head);
+  const verse = (text, src) => { const f = el('figure', 'quote'), c = el('figcaption', 'caps', src); f.append(el('blockquote', null, text), c); return f; };
+  if (t.state === 'dead') {
+    box.append(verse('«Для дерева есть надежда, что оно, если и будет срублено, снова оживет, и отрасли от него выходить не перестанут».', 'Иов 14:7'), el('p', 'note', 'Новое древо взойдёт с первым достойным днём.'));
+    return 'Древо погибло';
+  }
+  if (t.state === 'seed') { box.append(el('p', 'note', 'Семя в земле. Древо взойдёт с первым достойным днём.')); return 'Семя'; }
+  const fruit = msList(t.day).filter(m => m >= 25).length;
+  if (t.day >= 365) {
+    const plant = btn('primary', 'Посадить новое древо');
+    plant.addEventListener('click', () => { (h.grove = h.grove || []).push({ from: t.from, to: day }); h.plant = s.st === 'c' ? shift(day, 1) : day; bell(392, 0.45, 5); commit(); });
+    box.append(verse('«И будет он как дерево, посаженное при потоках вод, которое приносит плод свой во время свое, и лист которого не вянет».', 'Псалом 1:3'), plant, el('p', 'note', 'Выросшее останется в коллекции.'));
+    return 'Древо выросло';
+  }
+  box.append(el('p', 'note', Tree.stage(t.day) + (fruit ? ' · ' + fruit + ' ' + plural(fruit, 'плод', 'плода', 'плодов') : '') + ' · полное древо на 365-й день'));
+  return Tree.stage(t.day);
+}
+function renderGarden() {
+  const cv = $('garden-cv');
+  tabs($('g-tabs'), [['garden', 'Сад'], ['grove', 'Коллекция']], gTab, id => { gTab = id; render(); });
+  $('g-garden').hidden = gTab !== 'garden'; $('g-grove').hidden = gTab !== 'grove';
+  gTrees = gardenTrees();
+  if (gTab === 'garden') {
+    const ids = regular();
+    tabs($('g-vtabs'), ids.map(id => [id, state.habits[id].name]), sel, id => { sel = id; render(); });
+    $('summary').textContent = gardenCard();
+  } else {
+    const box = $('g-grove'); box.textContent = ''; $('summary').textContent = '';
+    const list = [];
+    for (const id of regular()) for (const g of state.habits[id].grove || []) list.push({ id, g });
+    if (!list.length) { const c = el('div', 'pcard'); c.append(el('p', 'empty', 'Первое древо вырастет за 365 дней')); box.append(c); }
+    else {
+      const grid = el('div', 'plates');
+      for (const { id, g } of list.sort((a, b) => (a.g.to < b.g.to ? 1 : -1))) {
+        const fig = el('figure', 'plate'), c = el('canvas'), cap = el('figcaption'), seed = hash(id + ':' + g.from) % 100000, h = state.habits[id], opt = { month: 'short', year: 'numeric' };
+        c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Выросшее древо: ' + h.name);
+        Garden.plate(c, seed, seed % 4, 365);
+        cap.append(el('b', null, h.name), el('span', 'caps', dmy(g.from, opt).replace(' г.', '') + ' – ' + dmy(g.to, opt).replace(' г.', '')));
+        fig.append(c, cap); grid.append(fig);
+      }
+      box.append(grid);
+    }
+  }
+  if (gStop) return;                                   // the storm is on: it draws for itself
+  const due = gTrees.findIndex(t => t.due && t.day >= 1);
+  if (due < 0 || reduced()) {
+    let ch = false; for (const t of gTrees) if (t.due) { state.habits[t.id].storm = t.t.broke; ch = true; }
+    if (ch) persist();
+    Garden.draw(cv, gTrees); return;
+  }
+  // a tree was lost since the garden was last seen: the storm comes for it now
+  const id = gTrees[due].id, broke = gTrees[due].t.broke, live = gTrees.map((t, i) => (i === due ? Object.assign({}, t, { dead: false }) : t));
+  sel = id;
+  gStop = Garden.storm(cv, live, due, { onStrike: thunder, onDone: () => { gStop = null; if (state.habits[id]) { state.habits[id].storm = broke; persist(); } if (view === 'garden') render(); } });
+}
+
+// ── The trial (it used to be called "Устоять"): the page for the minute when giving in is close. A letter to oneself and a ten-minute delay live here.
+let letterEdit = null;
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function renderTrial() {
+  virtueTabs($('st-tabs'));
+  const box = $('st-body'), h = state.habits[sel];
+  box.textContent = '';
+  if (!h) { box.append(el('p', 'empty', 'Сначала выберите добродетель')); return; }
+  const s = stats(h.days, day), cur = s.cur, theme = themeOf(h);
+  let seed = 0; for (const ch of sel + day) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const head = el('div', 'st-head');
+  if (cur) head.append(el('p', 'caps', 'Вы держитесь'), el('p', 'st-num', String(cur)), el('p', 'caps', days3(cur) + (s.best > cur ? ' · рекорд ' + s.best : '')));
+  else head.append(el('p', 'st-num word', 'Первый день'), el('p', 'caps', s.best ? 'рекорд ' + s.best : 'начинается сейчас'));
+  head.append(goalLine(cur));
+  const step = STEPS[(seed + standN) % STEPS.length], stepBox = el('div', 'st-step');
+  stepBox.append(el('p', null, step[0]), el('p', 'caps', step[1]));
+  const all = QUOTES.filter(q => /[al]/.test(q[1])), mine = all.filter(q => theme !== 'G' && q[2].includes(theme)), list = mine.length >= 6 ? mine : all;
+
+  const lb = el('div', 'block');
+  lb.append(el('p', 'caps', 'Письмо себе'));
+  if (letterEdit === sel) {
+    const ta = el('textarea', 'field area plainarea'), pair = el('div', 'pair'), ok = btn('plain solid', 'Сохранить'), no = btn('plain', 'Отмена');
+    ta.id = 'letter-in'; ta.maxLength = 2000; ta.value = h.letter || ''; ta.placeholder = 'Напишите в спокойный час то, что нужно будет услышать в трудный'; ta.setAttribute('aria-label', 'Письмо себе');
+    ok.addEventListener('click', () => { const t = ta.value.trim(); if (t) h.letter = t; else delete h.letter; letterEdit = null; commit(); });
+    no.addEventListener('click', () => { letterEdit = null; render(); });
+    pair.append(ok, no); lb.append(ta, pair);
+  } else {
+    const b = btn(h.letter ? 'link' : 'plain', h.letter ? 'изменить' : 'Написать письмо'); b.addEventListener('click', () => { letterEdit = sel; render(); $('letter-in') && $('letter-in').focus(); });
+    if (h.letter) lb.append(el('p', 'letter', h.letter));
+    lb.append(b);
+  }
+
+  const db = el('div', 'block'), on = state.delay && state.delay.id === sel;
+  db.append(el('p', 'caps', 'Отсрочка' + (h.stood ? ' · устояли ' + h.stood + ' ' + plural(h.stood, 'раз', 'раза', 'раз') : '')));
+  if (on) {
+    const num = el('p', 'delay-num', mmss(state.delay.until - Date.now())), stop = btn('link', 'прервать'); num.dataset.delay = '';
+    stop.addEventListener('click', () => { state.delay = null; commit(); });
+    db.append(num, el('p', 'note', 'Не решайте ничего, пока идёт время. Желание слабеет само.'), stop);
+  } else {
+    const go = btn('plain', 'Подождать десять минут');
+    go.addEventListener('click', () => { state.delay = { id: sel, until: Date.now() + 600000 }; bell(196, 0.4, 5); commit(); });
+    db.append(go);
+  }
+
+  const acts = el('div', 'st-acts'), hold = btn('primary', 'Держусь'), again = btn('plain', 'Другая мысль');
+  hold.addEventListener('click', () => { location.hash = '#today'; });
+  again.addEventListener('click', () => { standN++; render(); });
+  acts.append(hold, again);
+  box.append(head, el('p', 'st-text', standLead(cur)), el('p', 'st-text st-why', WHY[h.key] || WHY['']), stepBox, quoteFigure(list[(seed + standN * 7) % list.length], 'quote st-quote'), lb, db, acts);
+}
+setInterval(() => {
+  if (!state.delay) return;
+  if (Date.now() >= state.delay.until) { settleNow(); render(); return; }
+  const t = mmss(state.delay.until - Date.now()); for (const n of document.querySelectorAll('[data-delay]')) n.textContent = t;
+}, 1000);
+
+// ── History: the seals of the virtue, its vows, and what the accounts of its slips have in common.
+function renderHistoryExtra() {
+  const box = $('his-extra'), h = state.habits[sel];
+  box.textContent = '';
+  if (!h) return;
+  const seals = sealsOf(h.days, day);
+  if (seals.length) {
+    const row = el('div', 'seals');
+    for (const x of seals) { const s = sealEl(x.m); s.setAttribute('aria-label', 'Веха ' + x.m + ', ' + longDate(x.d)); s.addEventListener('click', () => openSeal(x.m, x.d, h.name)); row.append(s); }
+    box.append(row);
+  }
+  const lines = [];
+  if (h.vow) { const v = vowState(h, day); lines.push(['Обет на ' + h.vow.n + ' ' + days3(h.vow.n), 'день ' + Math.min(h.vow.n, v.kept) + ' из ' + h.vow.n]); }
+  for (const v of (h.vows || []).slice().reverse()) lines.push(['Обет на ' + v.n + ' ' + days3(v.n), (v.kept ? 'исполнен ' : 'нарушен ') + longDate(v.to)]);
+  const sl = Object.values(h.slips || {});
+  if (sl.length) {
+    const top = k => { const c = {}; for (const x of sl) if (x[k]) c[x[k]] = (c[x[k]] || 0) + 1; const best = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return best || ''; };
+    const parts3 = [top('w'), top('p'), top('c')].filter(Boolean);
+    if (parts3.length) lines.push(['Срывы чаще всего', parts3.join(' · ')]);
+    const note = sl.map(x => x.n).filter(Boolean).pop(); if (note) lines.push(['Что сделаю иначе', note]);
+  }
+  if (lines.length) {
+    const card = el('div', 'pcard'), ol = el('ol', 'dlist'); ol.style.marginTop = '0';
+    for (const [a, b] of lines) { const li = el('li'); li.style.gridTemplateColumns = '1fr'; li.append(el('b', null, a), el('span', null, b)); ol.append(li); }
+    card.append(ol); box.append(card);
+  }
+}
+
+// ── The yearly round: the author of the month, the exercise of the week, memorable days, the virtue of the week.
+function renderYear() {
+  const box = $('yr'), [y, m, d] = parts(day), wk = isoWeek(y, m, d), a = AUTHORS[m - 1], ex = EXERCISES[(wk.week - 1) % EXERCISES.length], key = wk.year + '-W' + String(wk.week).padStart(2, '0');
+  box.textContent = '';
+  const card = () => { const c = el('div', 'pcard yr'); box.append(c); return c; };
+  const month = new Date(y, m - 1, 1).toLocaleDateString('ru-RU', { month: 'long' });
+  const c1 = card(); c1.append(el('p', 'caps gold', month + ' · автор месяца'), el('h2', null, a[0]), el('p', 'caps', a[1]), el('p', 'text', a[2]), el('p', 'src caps', 'Читать: ' + a[3]));
+  const c2 = card(), done = !!state.exd[key], tick = btn(done ? 'plain solid' : 'plain', done ? 'Исполнено' : 'Отметить исполненным');
+  tick.setAttribute('aria-pressed', String(done));
+  tick.addEventListener('click', () => { if (state.exd[key]) delete state.exd[key]; else { state.exd[key] = 1; bell(523.25, 0.4, 3); } commit(); });
+  c2.append(el('p', 'caps gold', 'Неделя ' + wk.week + ' · упражнение'), el('h2', null, ex[0]), el('p', 'text', ex[1]), el('p', 'src caps', ex[2]), tick);
+  const c3 = card(), ol = el('ol', 'dlist'), md = day.slice(5), sorted = DAYS.filter(x => x[0] >= md).concat(DAYS.filter(x => x[0] < md)).slice(0, 5);
+  for (const x of sorted) {
+    const li = el('li', x[0] === md ? 'today' : ''), t = el('time', null, x[0] === md ? 'сегодня' : new Date(2024, +x[0].slice(0, 2) - 1, +x[0].slice(3)).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })), w = el('div');
+    w.append(el('b', null, x[1]), el('br'), x[2]); li.append(t, w); ol.append(li);
+  }
+  c3.append(el('p', 'caps gold', 'Памятные дни'), ol);
+  const c4 = card(), sw = btn(state.fr.on ? 'plain solid' : 'plain', state.fr.on ? 'Включена' : 'Выключена'), log = state.fr.log.slice(-6).reverse();
+  sw.setAttribute('aria-pressed', String(state.fr.on));
+  sw.addEventListener('click', () => { state.fr.on = !state.fr.on; delete state.fr.skip; commit(); });
+  c4.append(el('p', 'caps gold', 'Добродетель недели'), el('p', 'text', 'По методу Франклина: каждую неделю прибавляется одна добродетель из тех, что ещё не выбраны, и хранится семь дней.'), sw);
+  if (log.length) {
+    const l2 = el('ol', 'dlist'); l2.style.marginTop = '14px';
+    for (const x of log) { const li = el('li'), w = el('div'); w.append(el('b', null, CMAP[x.key][1]), el('br'), x.kept + ' из ' + x.of); li.append(el('time', null, 'с ' + dmy(x.w, { day: 'numeric', month: 'short' })), w); l2.append(li); }
+    c4.append(l2);
+  }
+}
+
+// ── The chronicle of a month, written from the marks: what was kept, what was lost, which days were whole.
+let chMonth = null;
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.5 6.3 6.7.5-5.1 4.3 1.6 6.6L12 16.8l-5.7 3.5 1.6-6.6-5.1-4.3 6.7-.5z"/></svg>';
+function whole(d) {
+  const ids = regular().filter(id => { const h = state.habits[id]; return !h.created || h.created <= d; });
+  return ids.length > 0 && ids.every(id => state.habits[id].days[d] === 'c');
+}
+function renderChronicle() {
+  const [ty, tm] = parts(day); if (!chMonth) chMonth = [ty, tm];
+  const [y, m] = chMonth, n = new Date(y, m, 0).getDate(), first = new Date(y, m - 1, 1), key = dd => y + '-' + String(m).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  const a = key(1), z = key(n) < day ? key(n) : day, ids = regular(), name = first.toLocaleDateString('ru-RU', { month: 'long' });
+  $('ch-title').textContent = first.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', '');
+  $('ch-next').disabled = y > ty || (y === ty && m >= tm);
+  const box = $('ch-text'), per = el('ol', 'dlist'); box.textContent = '';
+  let kept = 0, poss = 0, slips = 0, stars = 0, best = [0, ''];
+  const marks = [];
+  for (const id of ids) {
+    const h = state.habits[id], from = h.created && h.created > a ? h.created : a; let k = 0, p = 0, s = 0;
+    for (let d = from; d <= z; d = shift(d, 1)) { p++; if (h.days[d] === 'c') k++; else if (h.days[d] === 's') s++; }
+    for (const r of runsOf(h.days, day)) { const len = keptIn(h.days, r.start > a ? r.start : a, r.end < z ? r.end : z); if (len > best[0]) best = [len, h.name]; }
+    const got = sealsOf(h.days, day).filter(x => x.d >= a && x.d <= z).map(x => roman(x.m)).reverse();
+    if (got.length) marks.push(h.name + ' — ' + got.join(', '));
+    kept += k; poss += p; slips += s;
+    if (p > 0) { const li = el('li'); li.style.gridTemplateColumns = '1fr auto'; li.append(el('b', null, h.name), el('span', null, k + ' из ' + p)); per.append(li); }
+  }
+  const grid = el('div', 'star-grid');
+  for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.insertAdjacentHTML('beforeend', STAR.replace('<svg', '<svg class="none"'));
+  for (let dd = 1; dd <= n; dd++) { const on = key(dd) <= day && whole(key(dd)); if (on) stars++; grid.insertAdjacentHTML('beforeend', STAR.replace('<svg', '<svg class="' + (on ? 'on' : key(dd) > day ? 'none' : '') + '"')); }
+  grid.setAttribute('role', 'img'); grid.setAttribute('aria-label', 'Собранных дней в месяце: ' + stars);
+  const say = t => box.append(el('p', 'text', t));
+  if (!poss) say(name.charAt(0).toUpperCase() + name.slice(1) + ' ' + y + ' года. Записей за этот месяц нет.');
+  else {
+    say(name.charAt(0).toUpperCase() + name.slice(1) + ' ' + y + ' года. Достойно прожито ' + kept + ' ' + days3(kept) + ' из ' + poss + (ids.length > 1 ? ' по ' + ids.length + ' ' + plural(ids.length, 'добродетели', 'добродетелям', 'добродетелям') : '') + '. ' +
+      (stars ? 'Дней, когда не уступила ни одна, было ' + stars + '.' : 'Дня, когда не уступила бы ни одна, пока не было.'));
+    say((slips ? 'Срывов: ' + slips + '. ' : 'Срывов не было. ') + (best[0] > 1 ? 'Самая долгая череда месяца — ' + best[0] + ' ' + days3(best[0]) + (ids.length > 1 ? ' (' + best[1] + ').' : '.') : ''));
+    if (marks.length) say('Вехи месяца: ' + marks.join('; ') + '.');
+    const vows = []; for (const id of ids) for (const v of state.habits[id].vows || []) if (v.to >= a && v.to <= z) vows.push((v.kept ? 'исполнен' : 'нарушен') + ' обет на ' + v.n + ' ' + days3(v.n) + ' (' + state.habits[id].name + ')');
+    if (vows.length) say(vows.join('; ').replace(/^./, c => c.toUpperCase()) + '.');
+    const fr = state.fr.log.filter(x => x.w >= shift(a, -6) && x.w <= z).map(x => CMAP[x.key][1] + ' (' + x.kept + ' из ' + x.of + ')');
+    if (fr.length) say('Добродетели недели: ' + fr.join(', ') + '.');
+  }
+  box.append(grid);
+  $('ch-per').textContent = ''; if (per.children.length) { per.style.marginTop = '0'; $('ch-per').append(per); } $('ch-per').hidden = !per.children.length;
+}
+
+// ── The sky lives: a star for every whole day, shown while the sky is still dark, and the light of the hour in Barcelona.
+let starSig = '';
+const HOURS = [[0, 4, 10, 30, 0.5, 0.75], [5, 4, 10, 30, 0.5, 0.75], [6.5, 255, 150, 110, 0.14, 0.2], [8.5, 255, 200, 150, 0.05, 0], [10, 255, 255, 255, 0, 0], [16.5, 255, 255, 255, 0, 0], [18.5, 255, 150, 70, 0.16, 0], [20.5, 120, 60, 110, 0.24, 0.3], [22, 4, 10, 30, 0.48, 0.75], [24, 4, 10, 30, 0.5, 0.75]];
+function skyExtras() {
+  const cv = $('stars'), sky = $('sky');
+  const dates = new Set(); for (const id of regular()) for (const k of Object.keys(state.habits[id].days)) if (state.habits[id].days[k] === 'c') dates.add(k);
+  let n = 0; for (const d of dates) if (whole(d)) n++;
+  const w = cv.clientWidth, sig = n + ':' + w;
+  if (w && sig !== starSig) {
+    starSig = sig;
+    const D = Math.min(3, devicePixelRatio || 1), hgt = w * 1.3; cv.width = Math.round(w * D); cv.height = Math.round(hgt * D);
+    const ctx = cv.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, w, hgt);
+    let a = 12345; const R = () => { a = (Math.imul(a, 1103515245) + 12345) >>> 0; return a / 4294967296; };
+    for (let i = 0; i < Math.min(n, 160); i++) {
+      const x = R() * w, yy = (0.19 + 0.42 * Math.pow(R(), 1.3)) * hgt, r = 0.5 + R() * R() * 1.3, al = 0.55 + 0.45 * R();
+      ctx.fillStyle = 'rgba(255,246,224,' + al + ')'; ctx.beginPath(); ctx.arc(x, yy, r, 0, 6.2832); ctx.fill();
+      if (r > 1.2) { ctx.fillStyle = 'rgba(255,246,224,' + al * 0.18 + ')'; ctx.beginPath(); ctx.arc(x, yy, r * 3, 0, 6.2832); ctx.fill(); }
+    }
+  }
+  let hm = new Date().getHours() + new Date().getMinutes() / 60;
+  try { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); hm = +p.find(x => x.type === 'hour').value + +p.find(x => x.type === 'minute').value / 60; } catch (e) {}
+  let i = 0; while (i < HOURS.length - 2 && hm >= HOURS[i + 1][0]) i++;
+  const A = HOURS[i], B = HOURS[i + 1], k = Math.min(1, Math.max(0, (hm - A[0]) / (B[0] - A[0]))), mix = j => A[j] + (B[j] - A[j]) * k;
+  sky.style.setProperty('--hour-c', 'rgb(' + Math.round(mix(1)) + ',' + Math.round(mix(2)) + ',' + Math.round(mix(3)) + ')');
+  sky.style.setProperty('--hour-a', mix(4).toFixed(3));
+  sky.style.setProperty('--night', mix(5).toFixed(3));
+}
+
+$('ch-prev').addEventListener('click', () => { let [y, m] = chMonth; if (--m < 1) { m = 12; y--; } chMonth = [y, m]; render(); });
+$('ch-next').addEventListener('click', () => { let [y, m] = chMonth; if (++m > 12) { m = 1; y++; } chMonth = [y, m]; render(); });
+$('garden-cv').addEventListener('click', e => {
+  if (gStop) { gStop(); return; }
+  const r = e.currentTarget.getBoundingClientRect(), i = Garden.hit(e.currentTarget, gTrees, e.clientX - r.left, e.clientY - r.top);
+  if (i >= 0) { sel = gTrees[i].id; gTab = 'garden'; render(); }
+});
+$('sound').addEventListener('click', () => { state.mute = !state.mute; if (!state.mute) bell(523.25, 0.4, 3); commit(); });
+
+// The sky is a stack of pictures: show it once they have all arrived, so it never pops in half-loaded.
+{ const on = () => document.body.classList.add('sky-on');
+  Promise.all([...document.querySelectorAll('.scene img')].map(im => im.decode ? im.decode().catch(() => {}) : new Promise(r => { if (im.complete) r(); else im.onload = im.onerror = r; }))).then(on);
+  setTimeout(on, 4000);
+  // every launch opens on a different moment of the same sky (the clouds repeat after an hour)
+  const t = Math.random() * 3600;
+  document.querySelectorAll('.s-band, .s-ray').forEach(el => { el.style.animationDelay = -(t + (el.classList.contains('b') ? 60 : 0)).toFixed(1) + 's'; }); }
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 setInterval(tick, 20000);

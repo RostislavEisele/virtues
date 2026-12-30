@@ -10,38 +10,64 @@ const plural = (n, one, few, many) => { const a = n % 100, b = n % 10; return a 
 const days3 = n => plural(n, 'день', 'дня', 'дней');
 const ISO_RE = /^\d{4}-\d\d-\d\d$/;
 
-// days: {"2026-12-29": "c" (kept) | "s" (slip) | "x" (cleared)}
+// days: {"2026-12-29": "c" kept | "s" slip | "g" covered by a day of grace | "x" cleared, the same as no answer}
+// A day can be answered on the day itself and on the day after. So a yesterday left without an answer does not break the count:
+// the count is on hold until tonight. A day older than that is lost, unless a day of grace covers it.
+const GRACE_EVERY = 30;                 // a day of grace is earned by thirty kept days in a row since the last one
+const ans = (days, d) => { const v = days[d]; return v === 'c' || v === 's' || v === 'g' ? v : null; };
+// kept days counted back from `d`, stepping over days of grace; `since` counts only those after the last day of grace
+function back(days, d) {
+  let n = 0, since = 0, g = false, first = null;
+  for (;;) { const v = ans(days, d); if (v === 'c') { n++; if (!g) since++; first = d; } else if (v === 'g') g = true; else break; d = shift(d, -1); }
+  return { n, since, first };
+}
 function stats(days, today) {
   days = days || {};
-  const st = days[today] === 'c' ? 'c' : days[today] === 's' ? 's' : null;
-  let cur = 0;
-  if (st !== 's') { let d = st === 'c' ? today : shift(today, -1); while (days[d] === 'c') { cur++; d = shift(d, -1); } }
-  const clean = Object.keys(days).filter(k => ISO_RE.test(k) && k <= today && days[k] === 'c').sort();
-  let best = 0, run = 0, prev = null;
-  for (const k of clean) { run = prev && shift(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; }
-  return { st, cur, best, last: cur ? 0 : run };
+  const t = ans(days, today), st = t === 'c' ? 'c' : t === 's' ? 's' : null, yd = shift(today, -1), y = ans(days, yd);
+  let cur = 0, paused = false, since = 0, start = null;
+  if (st !== 's') {
+    const own = st === 'c' ? 1 : 0;
+    let b = { n: 0, since: 0, first: null };
+    if (y === null) { b = back(days, shift(yd, -1)); paused = b.n > 0; if (!paused) b = { n: 0, since: 0, first: null }; }
+    else if (y !== 's') b = back(days, yd);
+    cur = own + b.n; since = own + b.since; start = b.first || (own ? today : null);
+  }
+  const runs = runsOf(days, today);
+  let best = 0; for (const r of runs) if (r.len > best) best = r.len;
+  return { st, cur, best, last: cur || !runs.length ? 0 : runs[0].len, paused, start, grace: since >= GRACE_EVERY, yst: y };
 }
 
 function dayState(days, created, d, today) {
-  const v = (days || {})[d];
-  return v === 'c' ? 'clean' : v === 's' ? 'slip' : d > today ? 'future' : d === today ? 'pending' : created && d < created ? 'before' : 'missed';
+  const v = ans(days || {}, d);
+  return v === 'c' ? 'clean' : v === 's' ? 'slip' : v === 'g' ? 'grace' : d > today ? 'future' : d === today ? 'pending' : created && d < created ? 'before' : d === shift(today, -1) ? 'hold' : 'missed';
 }
 function weekOf(days, created, today) {
   const out = [];
   for (let i = 6; i >= 0; i--) { const d = shift(today, -i); out.push({ d, wd: weekday(d), s: dayState(days, created, d, today) }); }
   return out;
 }
+// The days that can still be answered: yesterday, if it was left without an answer, and today.
+function openDays(h, today) {
+  const out = [], yd = shift(today, -1), days = h.days || {};
+  if (ans(days, yd) === null && (!h.created || yd >= h.created)) out.push(yd);
+  if (ans(days, today) === null) out.push(today);
+  return out;
+}
 
-// Every unbroken run of kept days, newest first, and how it ended.
+// Every unbroken run of kept days, newest first, and how it ended. Days of grace, and a yesterday still on hold, join the days around them.
 function runsOf(days, today) {
   days = days || {};
-  const clean = Object.keys(days).filter(k => ISO_RE.test(k) && k <= today && days[k] === 'c').sort(), runs = [];
-  let cur = null;
-  for (const k of clean) { if (cur && shift(cur.end, 1) === k) { cur.end = k; cur.len++; } else { cur = { start: k, end: k, len: 1 }; runs.push(cur); } }
-  for (const r of runs) {
-    const next = shift(r.end, 1);
-    r.ended = r.end === today || (next === today && days[today] !== 's') ? 'now' : days[next] === 's' ? 'slip' : 'miss';
+  const yd = shift(today, -1), hold = ans(days, yd) === null && ans(days, today) !== 's' ? yd : null;
+  const keys = Object.keys(days).filter(k => ISO_RE.test(k) && k <= today && (days[k] === 'c' || days[k] === 'g')).sort(), runs = [];
+  let cur = null, prev = null;
+  for (const k of keys) {
+    const next = prev && shift(prev, 1);
+    if (!(next === k || (hold && next === hold && shift(hold, 1) === k))) cur = null;
+    if (days[k] === 'c') { if (cur) { cur.end = k; cur.len++; } else { cur = { start: k, end: k, len: 1 }; runs.push(cur); } prev = k; }
+    else prev = cur ? k : null;
   }
+  const alive = (r) => { let d = shift(r.end, 1); while (days[d] === 'g') d = shift(d, 1); return d > today || (d === today && days[today] !== 's') || (d === hold && !(ans(days, today) === 'c' && shift(hold, 1) === today)) ? null : d; };
+  for (const r of runs) { const brk = alive(r); r.ended = brk === null ? 'now' : days[brk] === 's' ? 'slip' : 'miss'; if (brk) r.broke = brk; }
   return runs.reverse();
 }
 function totals(days, created, today) {
@@ -53,11 +79,47 @@ function totals(days, created, today) {
   return { kept, slips, span, attempts: runsOf(days, today).length };
 }
 
+// What has to be put right when a new day is found: a day that slipped out of reach is covered by a day of grace, if one has been earned.
+function settle(state, today) {
+  let changed = false;
+  const d2 = shift(today, -2), h = (state && state.habits) || {};
+  for (const id of Object.keys(h)) {
+    const v = h[id];
+    if (v.w || ans(v.days, d2) !== null || (v.created && d2 < v.created)) continue;
+    const b = back(v.days, shift(d2, -1));
+    if (b.n && b.since >= GRACE_EVERY) { v.days[d2] = 'g'; changed = true; }
+  }
+  return changed;
+}
+
+// The tree of a virtue grows one day with every kept day of the current run, is full at 365, and is struck down when the run breaks.
+const hash = s => { let x = 2166136261; for (const ch of String(s)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
+const keptIn = (days, from, to) => { let n = 0; for (let d = from; d <= to; d = shift(d, 1)) if (days[d] === 'c') n++; return n; };
+function treeOf(h, id, today) {
+  const days = h.days || {}, s = stats(days, today);
+  const make = (from, end, state, extra) => {
+    const plant = h.plant && h.plant >= from && h.plant <= shift(end, 1) ? h.plant : from, seed = hash(id + ':' + plant) % 100000, day = Math.min(365, keptIn(days, plant, end));
+    return Object.assign({ state: day ? state : 'seed', from: plant, day, seed, form: seed % 4 }, extra);
+  };
+  if (s.cur > 0 && s.start) return make(s.start, today, 'alive');
+  const runs = runsOf(days, today);
+  if (!runs.length) { const seed = hash(id) % 100000; return { state: 'seed', from: null, day: 0, seed, form: seed % 4 }; }
+  const r = runs[0];
+  return make(r.start, r.end, 'dead', { broke: r.broke || shift(r.end, 1), why: r.ended === 'slip' ? 'slip' : 'miss' });
+}
+
 // The sun travels from the last milestone passed to the next; on the day a milestone is reached it stands at the far end.
 const MS0 = [1, 3, 7, 14];
 // Milestones: 1, 3, 7, 14, then every 25 days (25, 50, 75, 100, …) and every full year.
 const msNext = n => { for (const m of MS0) if (m >= n) return m; return Math.min(Math.ceil(n / 25) * 25, Math.ceil(n / 365) * 365); };
 const msPrev = n => { let p = 0; for (const m of MS0) if (m < n) p = m; return n > 25 ? Math.max(p, Math.floor((n - 1) / 25) * 25, Math.floor((n - 1) / 365) * 365) : p; };
+const msList = n => { const out = MS0.filter(m => m <= n); for (let m = 25; m <= n; m += 25) out.push(m); for (let y = 365; y <= n; y += 365) if (!out.includes(y)) out.push(y); return out.sort((a, b) => a - b); };
+// Every milestone ever reached, newest first: {m, d} where d is the day it was reached.
+function sealsOf(days, today) {
+  const out = [];
+  for (const r of runsOf(days, today)) { const ms = msList(r.len); let n = 0; for (let d = r.start; d <= r.end && ms.length; d = shift(d, 1)) if (days[d] === 'c' && ++n === ms[0]) { out.push({ m: ms.shift(), d }); } }
+  return out.sort((a, b) => (a.d < b.d ? 1 : -1));
+}
 function milestone(cur) {
   if (cur <= 0) return { prev: 0, next: 1, p: 0, hit: false, left: 1 };
   const next = msNext(cur), prev = msPrev(cur);
@@ -307,35 +369,65 @@ function pick(pool, seen, rnd, theme) {
 }
 
 // One reminder per virtue, and it does not name the virtue: only the count so far and a short thought. Morning and evening get different thoughts.
+// A count on hold is said plainly, once for all the virtues it concerns: yesterday has no answer, and it can be given until midnight.
 function composeReminders(state, now) {
-  const today = iso(now), evening = now.getHours() >= 14, h = (state && state.habits) || {};
-  const ids = Object.keys(h).sort((a, b) => (h[a].order || 0) - (h[b].order || 0) || (a < b ? -1 : 1));
-  const short = QUOTES.filter(q => q[1].includes('a') && q[6].length <= 120);
-  return ids.map((id, n) => {
+  const today = iso(now), evening = now.getHours() >= 14;
+  let h = {}; try { h = JSON.parse(JSON.stringify((state && state.habits) || {})); } catch (e) {}
+  settle({ habits: h }, today);
+  const ids = Object.keys(h).filter(id => !h[id].w).sort((a, b) => (h[a].order || 0) - (h[b].order || 0) || (a < b ? -1 : 1));
+  const short = QUOTES.filter(q => q[1].includes('a') && q[6].length <= 120), out = [], held = [];
+  ids.forEach(id => {
     const v = h[id], s = stats(v.days, today), theme = themeOf(v);
+    if (s.paused) { held.push(s.cur); return; }
     const mine = short.filter(q => theme !== 'G' && q[2].includes(theme)), list = mine.length >= 6 ? mine : short;
     let seed = 0; for (const ch of id + today + (evening ? 'pm' : 'am')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const q = list[seed % list.length];
     const title = s.st === 's' ? 'Завтра — первый день' : s.cur ? s.cur + ' ' + days3(s.cur) : 'Первый день';
-    return { tag: 'virtue-' + id, title, body: '«' + q[6] + '» ' + q[4] };
+    out.push({ tag: 'virtue-' + id, title, body: '«' + q[6] + '» ' + q[4] });
   });
+  if (held.length) {
+    const what = held.length === 1 ? held[0] + ' ' + days3(held[0]) : held.length + ' ' + plural(held.length, 'счёт', 'счёта', 'счетов');
+    out.unshift({ tag: 'virtues-hold', title: 'Приостановка: ' + what + ' ' + (held.length === 1 ? plural(held[0], 'ждёт', 'ждут', 'ждут') : 'ждут') + ' ответа',
+      body: 'Вчерашний день остался без ответа. ' + (evening ? 'До полуночи' : 'Сегодня') + ' нужно подвести итог за вчера и за сегодня, иначе счёт оборвётся.' });
+  }
+  return out;
 }
 
+// Whatever comes in (saved data, a backup code) is rebuilt field by field, so nothing unexpected is ever kept.
 function cleanState(raw) {
-  const out = { v: 1, t: 0, habits: {}, seen: [] };
+  const out = { v: 2, t: 0, habits: {}, seen: [], fr: { on: true, log: [] }, intent: {}, exd: {}, mute: false, delay: null };
   if (!raw || typeof raw !== 'object') return out;
+  const isoOk = x => typeof x === 'string' && ISO_RE.test(x), str = (x, n) => (typeof x === 'string' ? x.slice(0, n) : '');
   const src = raw.habits && typeof raw.habits === 'object' && !Array.isArray(raw.habits) ? raw.habits : {};
   for (const id of Object.keys(src)) {
     const h = src[id]; if (!h || typeof h !== 'object' || !/^[\w.~:@+-]{1,80}$/.test(id)) continue;
     const days = {};
-    if (h.days && typeof h.days === 'object') for (const k of Object.keys(h.days)) if (ISO_RE.test(k) && ['c', 's', 'x'].includes(h.days[k])) days[k] = h.days[k];
-    out.habits[id] = { name: String(h.name || 'Без названия').slice(0, 60), key: CMAP[h.key] ? h.key : '', created: ISO_RE.test(String(h.created)) ? h.created : '', order: +h.order || 0, days };
-    if (h.q && typeof h.q === 'object' && ISO_RE.test(String(h.q.d)) && typeof h.q.i === 'string') out.habits[id].q = { d: h.q.d, i: h.q.i, k: h.q.k === 's' ? 's' : 'c' };
+    if (h.days && typeof h.days === 'object') for (const k of Object.keys(h.days)) if (ISO_RE.test(k) && ['c', 's', 'x', 'g'].includes(h.days[k])) days[k] = h.days[k];
+    const o = out.habits[id] = { name: String(h.name || 'Без названия').slice(0, 60), key: CMAP[h.key] ? h.key : '', created: isoOk(h.created) ? h.created : '', order: +h.order || 0, days };
+    if (h.q && typeof h.q === 'object' && isoOk(h.q.d) && typeof h.q.i === 'string') o.q = { d: h.q.d, i: h.q.i, k: h.q.k === 's' ? 's' : 'c' };
+    if (isoOk(h.plant)) o.plant = h.plant;
+    if (isoOk(h.storm)) o.storm = h.storm;
+    if (isoOk(h.w)) o.w = h.w;
+    if (Array.isArray(h.grove)) o.grove = h.grove.filter(g => g && isoOk(g.from) && isoOk(g.to)).slice(-60).map(g => ({ from: g.from, to: g.to }));
+    if (typeof h.letter === 'string' && h.letter.trim()) o.letter = h.letter.slice(0, 2000);
+    if (+h.stood > 0) o.stood = Math.min(100000, Math.floor(+h.stood));
+    if (h.vow && [7, 40, 100].includes(+h.vow.n) && isoOk(h.vow.from)) o.vow = { n: +h.vow.n, from: h.vow.from };
+    if (Array.isArray(h.vows)) o.vows = h.vows.filter(v => v && [7, 40, 100].includes(+v.n) && isoOk(v.from) && isoOk(v.to)).slice(-60).map(v => ({ n: +v.n, from: v.from, to: v.to, kept: !!v.kept }));
+    if (h.slips && typeof h.slips === 'object') { o.slips = {}; for (const k of Object.keys(h.slips).filter(isoOk).sort().slice(-120)) { const x = h.slips[k]; if (x && typeof x === 'object') o.slips[k] = { w: str(x.w, 20), p: str(x.p, 20), c: str(x.c, 30), n: str(x.n, 400) }; } }
   }
   if (Array.isArray(raw.seen)) out.seen = raw.seen.filter(x => typeof x === 'string').slice(-400);
+  if (raw.fr && typeof raw.fr === 'object') {
+    out.fr.on = raw.fr.on !== false;
+    if (isoOk(raw.fr.skip)) out.fr.skip = raw.fr.skip;
+    if (Array.isArray(raw.fr.log)) out.fr.log = raw.fr.log.filter(x => x && isoOk(x.w) && CMAP[x.key]).slice(-120).map(x => ({ w: x.w, key: x.key, kept: Math.max(0, Math.min(7, +x.kept || 0)), of: Math.max(0, Math.min(7, +x.of || 0)) }));
+  }
+  if (raw.intent && typeof raw.intent === 'object') for (const k of Object.keys(raw.intent).filter(isoOk).sort().slice(-60)) { const t = str(raw.intent[k], 200).trim(); if (t) out.intent[k] = t; }
+  if (raw.exd && typeof raw.exd === 'object') for (const k of Object.keys(raw.exd).filter(k => /^\d{4}-W\d\d$/.test(k)).sort().slice(-120)) out.exd[k] = 1;
+  out.mute = raw.mute === true;
+  if (raw.delay && typeof raw.delay === 'object' && typeof raw.delay.id === 'string' && out.habits[raw.delay.id] && +raw.delay.until > 0) out.delay = { id: raw.delay.id, until: +raw.delay.until };
   out.t = +raw.t || 0;
   return out;
 }
 
-root.V = { pad, iso, parts, shift, weekday, plural, days3, stats, dayState, weekOf, runsOf, totals, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState, ABOUT, WHY, STEPS, standLead };
+root.V = { pad, iso, parts, shift, weekday, plural, days3, stats, dayState, weekOf, openDays, runsOf, totals, settle, treeOf, hash, keptIn, msList, sealsOf, GRACE_EVERY, milestone, CATALOG, CMAP, themeOf, TRADS, QUOTES, QMAP, poolFor, pick, composeReminders, cleanState, ABOUT, WHY, STEPS, standLead };
 })(typeof self !== 'undefined' ? self : globalThis);
